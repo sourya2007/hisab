@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome to Hisab — हिसाब</title>
+<meta name="theme-color" content="#315B45">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
+<link rel="stylesheet" href="assets/hisab-ui.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Noto Sans Bengali","Noto Sans Devanagari",sans-serif}
+</style>
+</head>
+<body class="auth-body">
+<div class="auth-layout">
+ <section class="auth-art">
+  <div class="auth-brand">
+   <span class="auth-brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3c3 5 4.8 8.8 4.8 12 0 3-2 5.1-4.8 5.1s-4.8-2.1-4.8-5.1C11.2 11.8 13 8 16 3Z" stroke="#F5E8D4" stroke-width="1.7"/><path d="M16 20c-4.5-3.8-8-4.4-11-3.5 1.1 4.6 4.5 7 11 7m0-3.5c4.5-3.8 8-4.4 11-3.5-1.1 4.6-4.5 7-11 7" stroke="#D89A7D" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+   <span>Hisab <span style="font-weight:400;color:#e4d6c1">হিসাব</span></span>
+  </div>
+  <div class="auth-art-copy">
+   <div class="eyebrow">A simpler way to run your shop</div>
+   <h1>Your shop's everyday hisaab, in good order.</h1>
+   <p>Orders, customer khata and daily collections — together in one calm, simple workspace.</p>
+  </div>
+  <div class="auth-art-foot">Made for neighbourhood businesses · কলকাতার পাড়া থেকে</div>
+ </section>
+ <section class="auth-form-side">
+  <div class="auth-card">
+   <div class="auth-muted" style="font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:11px">WELCOME TO HISAB</div>
+   <h2 id="authTitle">Good to see you again.</h2>
+   <p class="auth-muted" id="authSubtitle">Sign in to pick up where your shop left off.</p>
+   <div class="auth-tabs" role="tablist" aria-label="Account access">
+    <button type="button" role="tab" id="tabSignin" aria-selected="true" onclick="showAuth('signin')">Sign in</button>
+    <button type="button" role="tab" id="tabSignup" aria-selected="false" onclick="showAuth('signup')">Create account</button>
+   </div>
+   <form id="signinForm" onsubmit="event.preventDefault();signIn();">
+    <div class="auth-field"><label for="phone">Mobile number</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" required></div>
+    <div class="auth-field" id="otpField" hidden><label for="otp">One-time password</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter demo OTP"></div>
+    <button class="auth-primary" type="submit" id="signinButton">Continue with phone</button>
+    <p class="auth-note">Prototype mode: no real OTP is sent. Enter any 10-digit number to preview the sign-in flow.</p>
+   </form>
+   <form id="signupForm" hidden onsubmit="event.preventDefault();createAccount();">
+    <div class="auth-field"><label for="ownerName">Your name</label><input id="ownerName" type="text" autocomplete="name" placeholder="e.g. Rohan Das" required></div>
+    <div class="auth-field"><label for="signupPhone">Mobile number</label><input id="signupPhone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number" required></div>
+    <div class="auth-field"><label for="signupPassword">Create a password</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required></div>
+    <button class="auth-primary" type="submit">Create account <span aria-hidden="true">→</span></button>
+    <p class="auth-note">Your shop details and language preferences will be set up next.</p>
+   </form>
+   <div class="auth-divider">OR</div>
+   <button class="auth-secondary" type="button" onclick="openDemo()">Explore the demo shop</button>
+   <div id="authMessage" class="auth-message" role="status" hidden></div>
+  </div>
+ </section>
+</div>
+<script>
+function showAuth(mode){
+ const sign=mode==='signin';
+ document.getElementById('signinForm').hidden=!sign;
+ document.getElementById('signupForm').hidden=sign;
+ document.getElementById('tabSignin').setAttribute('aria-selected',String(sign));
+ document.getElementById('tabSignup').setAttribute('aria-selected',String(!sign));
+ document.getElementById('authTitle').textContent=sign?'Good to see you again.':'Set up your Hisab account.';
+ document.getElementById('authSubtitle').textContent=sign?'Sign in to pick up where your shop left off.':'A few details first. Your shop setup comes next.';
+ document.getElementById('authMessage').hidden=true;
+}
+function signIn(){
+ const phoneInput=document.getElementById('phone');
+ const phone=phoneInput.value.replace(/\D/g,'');
+ const otpField=document.getElementById('otpField');
+ phoneInput.setCustomValidity(phone.length===10?'':'Enter a valid 10-digit mobile number.');
+ if(phone.length!==10){phoneInput.reportValidity();return;}
+ if(otpField.hidden){otpField.hidden=false;document.getElementById('signinButton').textContent='Verify & open Hisab';document.getElementById('otp').focus();return;}
+ const otpInput=document.getElementById('otp');
+ otpInput.setCustomValidity(otpInput.value.trim().length>=4?'':'Enter any 4–6 digit demo OTP.');
+ if(otpInput.value.trim().length<4){otpInput.reportValidity();return;}
+ localStorage.setItem('hisab-demo-phone',phone);location.href='01-dashboard/MainDashboard.html';
+}
+function createAccount(){
+ const name=document.getElementById('ownerName').value.trim();
+ const phone=document.getElementById('signupPhone').value.replace(/\D/g,'');
+ if(phone.length!==10){document.getElementById('signupPhone').setCustomValidity('Enter a valid 10-digit mobile number.');document.getElementById('signupPhone').reportValidity();return;}
+ localStorage.setItem('hisab-owner-name',name);
+ localStorage.setItem('hisab-demo-phone',phone);
+ location.href='onboarding.html';
+}
+function openDemo(){location.href='01-dashboard/MainDashboard.html';}
+</script>
+</body></html>

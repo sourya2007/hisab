@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<!-- 02 — Orders & Message Inbox -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Orders &amp; Message Inbox — Hisab (হিসাব)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315B45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CDFCDE',
+        'on-primary-container': '#002112',
+        'terracotta': '#B96348',
+        'secondary': '#78311A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE8',
+        'on-secondary-container': '#3A0B00',
+        'soft-beige': '#E8D9B9',
+        'on-soft-beige': '#24251F',
+        'surface': '#F7F6F0',
+        'on-surface': '#24251F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F0E5',
+        'surface-container': '#ECE7DA',
+        'surface-container-high': '#E6E2D7',
+        'on-surface-variant': '#716F66',
+        'outline': '#79776E',
+        'outline-variant': '#E7E3D8',
+        'success': '#1D5035',
+        'on-success': '#FFFFFF',
+        'success-container': '#C6FED8',
+        'on-success-container': '#002111',
+        'warning': '#6B3B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEE1',
+        'on-warning-container': '#2D1600',
+        'error': '#85221D',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'bengali-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+<link href="../assets/hisab-ui.css" rel="stylesheet"/><meta content="#F7F6F0" name="theme-color"/></head>
+<body class="bg-surface text-on-surface font-body antialiased" data-hisab-page="orders">
+<div class="min-h-screen flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Left Sidebar -->
+
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0 pb-32">
+<header class="bg-surface-container-lowest border-b border-outline-variant px-4 lg:px-6 min-h-16 flex flex-wrap items-center justify-between gap-3 py-2">
+<div class="flex items-center gap-3">
+
+<div>
+<p class="font-title text-title-md text-on-surface">Maa Annapurna Stores</p>
+<p class="font-body text-label-md text-on-surface-variant hidden sm:block">Kolkata, West Bengal</p>
+</div>
+</div>
+<div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+<div class="relative hidden md:block w-64">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full min-h-12 pl-10 pr-3 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" placeholder="Search customer or order..." type="search"/>
+</div>
+<div aria-label="Language switcher" class="inline-flex rounded border border-outline-variant bg-surface p-0.5" role="group">
+<button class="px-2.5 py-1.5 rounded-sm font-label text-label-md bg-primary text-on-primary" type="button">EN</button>
+<button class="px-2.5 py-1.5 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-low" type="button">বাংলা</button>
+<button class="px-2.5 py-1.5 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-low" type="button">हिन्दी</button>
+</div>
+<a aria-label="Notifications" class="relative inline-flex items-center justify-center w-12 h-12 rounded border border-outline-variant bg-surface-container-lowest text-on-surface" href="../02-orders-inbox/OrdersInbox.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-terracotta absolute top-3 right-3"></span>
+</a>
+<a class="hidden sm:inline-flex items-center gap-2 min-h-12 px-3 rounded border border-outline-variant bg-surface-container-lowest" href="../10-settings/Settings.html">
+<span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">R</span>
+<span class="font-label text-label-md text-on-surface">Rohan</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 min-h-12 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg" href="../03-repeat-order-draft/RepeatOrderDraft.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">add</span>
+<span>New Order</span>
+</a>
+</div>
+</header>
+<main class="flex-1 p-4 lg:p-6 max-w-[1200px] w-full mx-auto flex flex-col gap-5 hisab-main" data-page-ornament="alpana">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h1 class="font-headline text-headline-lg text-on-surface">Orders &amp; Message Inbox</h1>
+<p class="font-body text-body-md text-on-surface-variant">অর্ডার ও মেসেজ · Sample customer messages (Demo data — no live WhatsApp connection)</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-terracotta">info</span>
+<span>Fictional demo messages</span>
+</span>
+</div>
+<!-- Tabs -->
+<div class="flex flex-col gap-4" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+<div aria-label="Order queues" class="flex flex-wrap items-center gap-2 border-b border-outline-variant" role="tablist">
+<button aria-selected="true" class="min-h-12 px-4 py-3 font-label text-label-lg text-primary border-b-2 border-primary" onclick="switchTab(this, 'inbox')" role="tab">Inbox (3)</button>
+<button aria-selected="false" class="min-h-12 px-4 py-3 font-label text-label-lg text-on-surface-variant border-b-2 border-transparent hover:text-on-surface" onclick="switchTab(this, 'all')" role="tab">All Orders</button>
+<button aria-selected="false" class="min-h-12 px-4 py-3 font-label text-label-lg text-on-surface-variant border-b-2 border-transparent hover:text-on-surface" onclick="switchTab(this, 'drafts')" role="tab">Drafts (1)</button>
+<button aria-selected="false" class="min-h-12 px-4 py-3 font-label text-label-lg text-on-surface-variant border-b-2 border-transparent hover:text-on-surface" onclick="switchTab(this, 'confirmed')" role="tab">Confirmed</button>
+<button aria-selected="false" class="min-h-12 px-4 py-3 font-label text-label-lg text-on-surface-variant border-b-2 border-transparent hover:text-on-surface" onclick="switchTab(this, 'delivered')" role="tab">Delivered</button>
+</div>
+</div>
+<!-- Master-Detail Inbox Split -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+<!-- Message List -->
+<div class="lg:col-span-5 flex flex-col gap-3">
+<!-- Message 1: Maya Das (Selected) -->
+<button class="text-left bg-surface-container-lowest border-2 border-primary rounded-md p-4 flex flex-col gap-2" id="msg-btn-maya" onclick="selectMsg('maya')" type="button">
+<div class="flex items-center justify-between gap-2 w-full">
+<span class="font-title text-title-md text-on-surface">Maya Das</span>
+<span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-md">WhatsApp (Demo)</span>
+</div>
+<p class="font-body text-body-md text-on-surface">"Same as last time, plus 2 kg atta."</p>
+<div class="flex items-center justify-between text-label-md text-on-surface-variant w-full">
+<span class="tabular-nums">98765 43210</span>
+<span>16 Dec 2026</span>
+</div>
+</button>
+<!-- Message 2: Subrata Chatterjee -->
+<button class="text-left bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-2 hover:bg-surface-container-low" id="msg-btn-subrata" onclick="selectMsg('subrata')" type="button">
+<div class="flex items-center justify-between gap-2 w-full">
+<span class="font-title text-title-md text-on-surface">Subrata Chatterjee</span>
+<span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-surface font-label text-label-md">Phone (Demo)</span>
+</div>
+<p class="font-body text-body-md text-on-surface">"Gobindobhog rice 3 kg and 500 ml ghee before 2 PM."</p>
+<div class="flex items-center justify-between text-label-md text-on-surface-variant w-full">
+<span class="tabular-nums">98301 22410</span>
+<span>16 Dec 2026</span>
+</div>
+</button>
+<!-- Message 3: Ramesh Agarwal -->
+<button class="text-left bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-2 hover:bg-surface-container-low" id="msg-btn-ramesh" onclick="selectMsg('ramesh')" type="button">
+<div class="flex items-center justify-between gap-2 w-full">
+<span class="font-title text-title-md text-on-surface">Ramesh Agarwal</span>
+<span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-surface font-label text-label-md">Manual</span>
+</div>
+<p class="font-body text-body-md text-on-surface">"10 kg sugar, 5 litre refined oil for tomorrow morning."</p>
+<div class="flex items-center justify-between text-label-md text-on-surface-variant w-full">
+<span class="tabular-nums">98304 77123</span>
+<span>16 Dec 2026</span>
+</div>
+</button>
+</div>
+<!-- Message Detail Panel -->
+<section aria-label="Message details" class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-5 lg:p-6 flex flex-col gap-5">
+<div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-outline-variant">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline text-headline-md text-on-surface" id="detail-name">Maya Das</h2>
+<span class="px-2.5 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-md" id="detail-source">WhatsApp (Demo)</span>
+</div>
+<p class="font-body text-body-md text-on-surface-variant mt-1" id="detail-meta">98765 43210 · Kolkata · Preferred: Bengali (বাংলা)</p>
+</div>
+<a class="font-label text-label-lg text-primary hover:underline" href="../05b-customer-profile/CustomerProfile.html">View Customer Profile</a>
+</div>
+<!-- Original Message Box -->
+<div class="bg-surface-container-low border border-outline-variant rounded-md p-4 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label text-label-md text-on-surface">Original customer message · 16 December 2026</span>
+<span class="font-label text-label-md text-on-surface">Demo data</span>
+</div>
+<p class="font-body text-body-lg text-on-surface font-medium" id="detail-message">"Same as last time, plus 2 kg atta."</p>
+</div>
+<!-- Customer History Callout -->
+<div class="bg-soft-beige/40 border border-outline-variant rounded-md p-4 flex items-center justify-between gap-3">
+<div>
+<p class="font-title text-title-md text-on-surface">Previous order &amp; khata balance found</p>
+<p class="font-body text-body-md text-on-surface" id="detail-history">Last order: 09 Dec 2026 (₹900) · Previous outstanding: ₹450</p>
+</div>
+<span aria-hidden="true" class="material-symbols-outlined text-[24px] text-primary shrink-0">history</span>
+</div>
+<!-- Message / Note Input Area -->
+<label class="flex flex-col gap-2">
+<span class="font-label text-label-lg text-on-surface">Reply or add shopkeeper note (optional)</span>
+<textarea class="p-3 rounded bg-surface-container-lowest border border-outline text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" placeholder="Write a quick note or paste a follow-up message..." rows="3"></textarea>
+</label>
+<!-- Primary Flow A Action -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-outline-variant">
+<a class="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low" href="../03-repeat-order-draft/RepeatOrderDraft.html">
+<span>Create Order Draft</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95" href="../03-repeat-order-draft/RepeatOrderDraft.html" onclick="showProcessing(event, this)">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span>Understand Message</span>
+</a>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+
+</div>
+<script>
+    const messages = {
+      maya: {
+        name: 'Maya Das',
+        source: 'WhatsApp (Demo)',
+        meta: '98765 43210 · Kolkata · Preferred: Bengali (বাংলা)',
+        msg: '"Same as last time, plus 2 kg atta."',
+        history: 'Last order: 09 Dec 2026 (₹900) · Previous outstanding: ₹450'
+      },
+      subrata: {
+        name: 'Subrata Chatterjee',
+        source: 'Phone (Demo)',
+        meta: '98301 22410 · Kolkata · Preferred: Bengali (বাংলা)',
+        msg: '"Gobindobhog rice 3 kg and 500 ml ghee before 2 PM."',
+        history: 'Last order: 14 Dec 2026 (₹620) · Previous outstanding: ₹620'
+      },
+      ramesh: {
+        name: 'Ramesh Agarwal',
+        source: 'Manual',
+        meta: '98304 77123 · Kolkata · Preferred: Hindi (हिन्दी)',
+        msg: '"10 kg sugar, 5 litre refined oil for tomorrow morning."',
+        history: 'Last order: 15 Dec 2026 (₹1,200) · Previous outstanding: ₹0'
+      }
+    };
+    function selectMsg(key) {
+      const m = messages[key];
+      document.getElementById('detail-name').textContent = m.name;
+      document.getElementById('detail-source').textContent = m.source;
+      document.getElementById('detail-meta').textContent = m.meta;
+      document.getElementById('detail-message').textContent = m.msg;
+      document.getElementById('detail-history').textContent = m.history;
+      ['maya', 'subrata', 'ramesh'].forEach(k => {
+        const btn = document.getElementById('msg-btn-' + k);
+        btn.className = k === key
+          ? 'text-left bg-surface-container-lowest border-2 border-primary rounded-md p-4 flex flex-col gap-2'
+          : 'text-left bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex flex-col gap-2 hover:bg-surface-container-low';
+      });
+    }
+    function switchTab(btn) {
+      btn.parentElement.querySelectorAll('[role="tab"]').forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.className = 'min-h-12 px-4 py-3 font-label text-label-lg text-on-surface-variant border-b-2 border-transparent hover:text-on-surface';
+      });
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'min-h-12 px-4 py-3 font-label text-label-lg text-primary border-b-2 border-primary';
+    }
+    function showProcessing(e, el) {
+      e.preventDefault();
+      el.innerHTML = '<span>Preparing draft from Maya’s history...</span>';
+      setTimeout(() => { window.location.href = el.getAttribute('href'); }, 250);
+    }
+    function toggleMobileMenu() {
+      const aside = document.getElementById('app-sidebar');
+      aside.classList.toggle('hidden');
+      aside.classList.toggle('fixed');
+      aside.classList.toggle('inset-y-0');
+      aside.classList.toggle('left-0');
+      aside.classList.toggle('z-40');
+    }
+  </script>
+<nav aria-label="Main navigation" class="hisab-dock">
+<a aria-label="Overview" class="hisab-dock-item" data-dock="overview" href="../01-dashboard/MainDashboard.html">
+<span aria-hidden="true" class="material-symbols-outlined">space_dashboard</span><span>Home</span>
+</a>
+<a aria-label="Orders" class="hisab-dock-item" data-dock="orders" href="../02-orders-inbox/OrdersInbox.html">
+<span aria-hidden="true" class="material-symbols-outlined">inbox</span><span>Orders</span>
+</a>
+<a aria-label="Today" class="hisab-dock-item" data-dock="today" href="../08-todays-work/TodaysWork.html">
+<span aria-hidden="true" class="material-symbols-outlined">checklist</span><span>Today</span>
+</a>
+<a aria-label="Create new order" class="hisab-dock-add" href="../03-repeat-order-draft/RepeatOrderDraft.html" title="New order">
+<span aria-hidden="true" class="material-symbols-outlined">add</span>
+</a>
+<a aria-label="Customers" class="hisab-dock-item" data-dock="customers" href="../05-customer-directory/CustomerDirectory.html">
+<span aria-hidden="true" class="material-symbols-outlined">group</span><span>Customers</span>
+</a>
+<a aria-label="Khata" class="hisab-dock-item" data-dock="khata" href="../06-khata-ledger/KhataLedger.html">
+<span aria-hidden="true" class="material-symbols-outlined">menu_book</span><span>Khata</span>
+</a>
+<div class="hisab-dock-more-wrap">
+<button aria-controls="hisab-more-menu" aria-expanded="false" aria-label="More pages" class="hisab-dock-item hisab-dock-more" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">more_horiz</span><span>More</span>
+</button>
+<div class="hisab-more-menu" hidden="" id="hisab-more-menu">
+<a href="../11-products/Products.html"><span aria-hidden="true" class="material-symbols-outlined">inventory_2</span>Products</a>
+<a href="../10-settings/Settings.html"><span aria-hidden="true" class="material-symbols-outlined">settings</span>Settings</a>
+<a href="../index.html"><span aria-hidden="true" class="material-symbols-outlined">logout</span>Sign out</a>
+</div>
+</div>
+</nav><script defer="True" src="../assets/hisab-ui.js"></script></body></html>

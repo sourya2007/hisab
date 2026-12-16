@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- 10 — Settings -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings — Hisab (হিসাব)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315B45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CDFCDE',
+        'on-primary-container': '#002112',
+        'terracotta': '#B96348',
+        'secondary': '#78311A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE8',
+        'on-secondary-container': '#3A0B00',
+        'soft-beige': '#E8D9B9',
+        'on-soft-beige': '#24251F',
+        'surface': '#F7F6F0',
+        'on-surface': '#24251F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F0E5',
+        'surface-container': '#ECE7DA',
+        'surface-container-high': '#E6E2D7',
+        'on-surface-variant': '#716F66',
+        'outline': '#79776E',
+        'outline-variant': '#E7E3D8',
+        'success': '#1D5035',
+        'on-success': '#FFFFFF',
+        'success-container': '#C6FED8',
+        'on-success-container': '#002111',
+        'warning': '#6B3B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEE1',
+        'on-warning-container': '#2D1600',
+        'error': '#85221D',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'bengali-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+<link href="../assets/hisab-ui.css" rel="stylesheet"/><meta content="#F7F6F0" name="theme-color"/></head>
+<body class="bg-surface text-on-surface font-body antialiased" data-hisab-page="more">
+<div class="min-h-screen flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Left Sidebar -->
+
+<div class="flex-1 flex flex-col min-w-0 pb-32">
+<header class="bg-surface-container-lowest border-b border-outline-variant px-4 lg:px-6 min-h-16 flex items-center justify-between gap-3">
+<h1 class="font-headline text-title-lg text-on-surface">Settings <span class="text-secondary font-normal">সেটিংস</span></h1>
+<span class="font-label text-label-md text-on-surface-variant">Maa Annapurna Stores</span>
+</header>
+<main class="flex-1 p-4 lg:p-6 max-w-4xl w-full mx-auto flex flex-col gap-6 hisab-main" data-page-ornament="alpana">
+<!-- Shop Details -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+<h2 class="font-headline text-headline-md text-on-surface">Shop Details</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<label class="flex flex-col gap-1.5">
+<span class="font-label text-label-md text-on-surface">Shop Name</span>
+<input class="min-h-12 px-3 rounded border border-outline text-body-md" type="text" value="Maa Annapurna Stores"/>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="font-label text-label-md text-on-surface">Business Type</span>
+<select class="min-h-12 px-3 rounded border border-outline text-body-md">
+<option selected="">Kirana / Neighbourhood Retail</option>
+<option>Small Wholesaler</option>
+<option>Home Kitchen</option>
+</select>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="font-label text-label-md text-on-surface">Interface Language</span>
+<select class="min-h-12 px-3 rounded border border-outline text-body-md">
+<option selected="">English</option>
+<option>বাংলা (Bengali)</option>
+<option>हिन्दी (Hindi)</option>
+</select>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="font-label text-label-md text-on-surface">Default Customer Language</span>
+<select class="min-h-12 px-3 rounded border border-outline text-body-md">
+<option selected="">Bengali (বাংলা)</option>
+<option>English</option>
+<option>Hindi (हिन्दी)</option>
+</select>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="font-label text-label-md text-on-surface">Currency</span>
+<input class="min-h-12 px-3 rounded border border-outline-variant bg-surface-container-low text-body-md" readonly="" type="text" value="INR (₹) — Indian Rupee"/>
+</label>
+</div>
+</section>
+<!-- Accessibility & Preferences -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+<h2 class="font-headline text-headline-md text-on-surface">Readability &amp; Notifications</h2>
+<div class="divide-y divide-outline-variant">
+<label class="py-3 flex items-center justify-between gap-4">
+<div>
+<p class="font-title text-title-md text-on-surface">Text-size preference</p>
+<p class="font-body text-label-md text-on-surface-variant">Keep body text large (16–17px) for easy reading</p>
+</div>
+<select class="min-h-12 px-3 rounded border border-outline text-body-md">
+<option selected="">Comfortable (16–17px)</option>
+<option>Extra Large (18–19px)</option>
+</select>
+</label>
+<label class="py-3 flex items-center justify-between gap-4 cursor-pointer">
+<div>
+<p class="font-title text-title-md text-on-surface">Reduced motion</p>
+<p class="font-body text-label-md text-on-surface-variant">Minimise drawer and tab transitions</p>
+</div>
+<input class="w-5 h-5 rounded text-primary focus:ring-primary" type="checkbox"/>
+</label>
+<label class="py-3 flex items-center justify-between gap-4 cursor-pointer">
+<div>
+<p class="font-title text-title-md text-on-surface">Daily morning summary</p>
+<p class="font-body text-label-md text-on-surface-variant">Show deliveries and dues due today</p>
+</div>
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary" type="checkbox"/>
+</label>
+</div>
+</section>
+<!-- Customer Memory Settings -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<h2 class="font-headline text-headline-md text-on-surface">Customer Memory Settings</h2>
+<span class="px-2.5 py-0.5 rounded-sm bg-surface-container-low text-on-surface font-label text-label-md">Demo memory state</span>
+</div>
+<p class="font-body text-body-md text-on-surface">Hisab remembers customer orders, payments and promises so that repeat orders and daily collections become easier.</p>
+<div class="flex flex-wrap gap-3 pt-1">
+<a class="inline-flex items-center justify-center min-h-12 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md" href="../05b-customer-profile/CustomerProfile.html">View Customer Memory</a>
+<a class="inline-flex items-center justify-center min-h-12 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md" href="../05b-customer-profile/CustomerProfile.html">Correct Remembered Details</a>
+<a class="inline-flex items-center justify-center min-h-12 px-4 py-2 rounded border border-error text-error bg-error-container font-label text-label-md" href="../05b-customer-profile/CustomerProfile.html">Forget Customer History</a>
+</div>
+</section>
+</main>
+</div>
+</div>
+<nav aria-label="Main navigation" class="hisab-dock">
+<a aria-label="Overview" class="hisab-dock-item" data-dock="overview" href="../01-dashboard/MainDashboard.html">
+<span aria-hidden="true" class="material-symbols-outlined">space_dashboard</span><span>Home</span>
+</a>
+<a aria-label="Orders" class="hisab-dock-item" data-dock="orders" href="../02-orders-inbox/OrdersInbox.html">
+<span aria-hidden="true" class="material-symbols-outlined">inbox</span><span>Orders</span>
+</a>
+<a aria-label="Today" class="hisab-dock-item" data-dock="today" href="../08-todays-work/TodaysWork.html">
+<span aria-hidden="true" class="material-symbols-outlined">checklist</span><span>Today</span>
+</a>
+<a aria-label="Create new order" class="hisab-dock-add" href="../03-repeat-order-draft/RepeatOrderDraft.html" title="New order">
+<span aria-hidden="true" class="material-symbols-outlined">add</span>
+</a>
+<a aria-label="Customers" class="hisab-dock-item" data-dock="customers" href="../05-customer-directory/CustomerDirectory.html">
+<span aria-hidden="true" class="material-symbols-outlined">group</span><span>Customers</span>
+</a>
+<a aria-label="Khata" class="hisab-dock-item" data-dock="khata" href="../06-khata-ledger/KhataLedger.html">
+<span aria-hidden="true" class="material-symbols-outlined">menu_book</span><span>Khata</span>
+</a>
+<div class="hisab-dock-more-wrap">
+<button aria-controls="hisab-more-menu" aria-expanded="false" aria-label="More pages" class="hisab-dock-item hisab-dock-more" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">more_horiz</span><span>More</span>
+</button>
+<div class="hisab-more-menu" hidden="" id="hisab-more-menu">
+<a href="../11-products/Products.html"><span aria-hidden="true" class="material-symbols-outlined">inventory_2</span>Products</a>
+<a href="../10-settings/Settings.html"><span aria-hidden="true" class="material-symbols-outlined">settings</span>Settings</a>
+<a href="../index.html"><span aria-hidden="true" class="material-symbols-outlined">logout</span>Sign out</a>
+</div>
+</div>
+</nav><script defer="True" src="../assets/hisab-ui.js"></script></body></html>

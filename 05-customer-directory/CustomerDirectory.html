@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<!-- 05 — Customer Directory -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customers — Hisab (হিসাব)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315B45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CDFCDE',
+        'on-primary-container': '#002112',
+        'terracotta': '#B96348',
+        'secondary': '#78311A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE8',
+        'on-secondary-container': '#3A0B00',
+        'soft-beige': '#E8D9B9',
+        'on-soft-beige': '#24251F',
+        'surface': '#F7F6F0',
+        'on-surface': '#24251F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F0E5',
+        'surface-container': '#ECE7DA',
+        'surface-container-high': '#E6E2D7',
+        'on-surface-variant': '#716F66',
+        'outline': '#79776E',
+        'outline-variant': '#E7E3D8',
+        'success': '#1D5035',
+        'on-success': '#FFFFFF',
+        'success-container': '#C6FED8',
+        'on-success-container': '#002111',
+        'warning': '#6B3B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEE1',
+        'on-warning-container': '#2D1600',
+        'error': '#85221D',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'bengali-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+<link href="../assets/hisab-ui.css" rel="stylesheet"/><meta content="#F7F6F0" name="theme-color"/></head>
+<body class="bg-surface text-on-surface font-body antialiased" data-hisab-page="customers">
+<div class="min-h-screen flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Left Sidebar -->
+
+<div class="flex-1 flex flex-col min-w-0 pb-32">
+<header class="bg-surface-container-lowest border-b border-outline-variant px-4 lg:px-6 min-h-16 flex flex-wrap items-center justify-between gap-3 py-2">
+<div class="flex items-center gap-3">
+
+<div>
+<p class="font-title text-title-md text-on-surface">Maa Annapurna Stores</p>
+<p class="font-body text-label-md text-on-surface-variant hidden sm:block">Kolkata, West Bengal</p>
+</div>
+</div>
+<div class="flex items-center gap-2 sm:gap-3">
+<div aria-label="Language switcher" class="inline-flex rounded border border-outline-variant bg-surface p-0.5" role="group">
+<button class="px-2.5 py-1.5 rounded-sm font-label text-label-md bg-primary text-on-primary" type="button">EN</button>
+<button class="px-2.5 py-1.5 rounded-sm font-label text-label-md text-on-surface" type="button">বাংলা</button>
+<button class="px-2.5 py-1.5 rounded-sm font-label text-label-md text-on-surface" type="button">हिन्दी</button>
+</div>
+<a class="inline-flex items-center justify-center gap-2 min-h-12 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg" href="../03-repeat-order-draft/RepeatOrderDraft.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">add</span>
+<span>New Order</span>
+</a>
+</div>
+</header>
+<main class="flex-1 p-4 lg:p-6 max-w-[1200px] w-full mx-auto flex flex-col gap-5 hisab-main" data-page-ornament="alpana">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h1 class="font-headline text-headline-lg text-on-surface">Customers</h1>
+<p class="font-body text-body-md text-on-surface-variant">ক্রেতা · Each customer's orders, khata, and remembered preferences stay separate.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg" onclick="openAddModal()" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">person_add</span>
+<span>Add Customer</span>
+</button>
+</div>
+<!-- Search & Filters -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+<div class="relative flex-1 max-w-md">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full min-h-12 pl-10 pr-4 py-2 rounded bg-surface-container-lowest border border-outline text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="cust-search" oninput="filterCustomers()" placeholder="Search by customer name or phone..." type="search"/>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<button class="filter-btn min-h-12 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md" onclick="setFilter('all', this)" type="button">All (5)</button>
+<button class="filter-btn min-h-12 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md" onclick="setFilter('outstanding', this)" type="button">Outstanding Due</button>
+<button class="filter-btn min-h-12 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md" onclick="setFilter('recent', this)" type="button">Recent Orders</button>
+</div>
+</div>
+<!-- Customer Table (Desktop) & Cards (Mobile) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-4 py-3 font-label text-label-md text-on-surface" scope="col">Name</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface" scope="col">Phone</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface hidden md:table-cell" scope="col">Last Order</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface hidden sm:table-cell" scope="col">Total Purchases</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface" scope="col">Outstanding</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface hidden lg:table-cell" scope="col">Language</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface text-right" scope="col">Profile</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="cust-tbody">
+<tr class="hover:bg-surface-container-low/50" data-due="450" data-recent="1">
+<td class="px-4 py-4 font-title text-title-md text-on-surface"><a class="hover:text-primary hover:underline" href="../05b-customer-profile/CustomerProfile.html">Maya Das</a></td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant tabular-nums">98765 43210</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant hidden md:table-cell">09 Dec 2026</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface tabular-nums hidden sm:table-cell">₹6,450</td>
+<td class="px-4 py-4 font-title text-title-md text-secondary tabular-nums">₹450</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface hidden lg:table-cell">Bengali (বাংলা)</td>
+<td class="px-4 py-4 text-right"><a class="font-label text-label-lg text-primary hover:underline" href="../05b-customer-profile/CustomerProfile.html">Open</a></td>
+</tr>
+<tr class="hover:bg-surface-container-low/50" data-due="620" data-recent="1">
+<td class="px-4 py-4 font-title text-title-md text-on-surface">Subrata Chatterjee</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant tabular-nums">98301 22410</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant hidden md:table-cell">14 Dec 2026</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface tabular-nums hidden sm:table-cell">₹12,800</td>
+<td class="px-4 py-4 font-title text-title-md text-secondary tabular-nums">₹620</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface hidden lg:table-cell">Bengali (বাংলা)</td>
+<td class="px-4 py-4 text-right"><a class="font-label text-label-lg text-primary hover:underline" href="../05b-customer-profile/CustomerProfile.html">Open</a></td>
+</tr>
+<tr class="hover:bg-surface-container-low/50" data-due="780" data-recent="1">
+<td class="px-4 py-4 font-title text-title-md text-on-surface">Ananya Sen</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant tabular-nums">98310 55890</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant hidden md:table-cell">15 Dec 2026</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface tabular-nums hidden sm:table-cell">₹8,920</td>
+<td class="px-4 py-4 font-title text-title-md text-secondary tabular-nums">₹780</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface hidden lg:table-cell">Bengali (বাংলা)</td>
+<td class="px-4 py-4 text-right"><a class="font-label text-label-lg text-primary hover:underline" href="../05b-customer-profile/CustomerProfile.html">Open</a></td>
+</tr>
+<tr class="hover:bg-surface-container-low/50" data-due="0" data-recent="1">
+<td class="px-4 py-4 font-title text-title-md text-on-surface">Ramesh Agarwal</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant tabular-nums">98304 77123</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant hidden md:table-cell">15 Dec 2026</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface tabular-nums hidden sm:table-cell">₹24,500</td>
+<td class="px-4 py-4 font-title text-title-md text-success tabular-nums">₹0</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface hidden lg:table-cell">Hindi (हिन्दी)</td>
+<td class="px-4 py-4 text-right"><a class="font-label text-label-lg text-primary hover:underline" href="../05b-customer-profile/CustomerProfile.html">Open</a></td>
+</tr>
+<tr class="hover:bg-surface-container-low/50" data-due="0" data-recent="0">
+<td class="px-4 py-4 font-title text-title-md text-on-surface">Priya Sharma</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant tabular-nums">98742 11908</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface-variant hidden md:table-cell">04 Dec 2026</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface tabular-nums hidden sm:table-cell">₹5,140</td>
+<td class="px-4 py-4 font-title text-title-md text-success tabular-nums">₹0</td>
+<td class="px-4 py-4 font-body text-body-md text-on-surface hidden lg:table-cell">English</td>
+<td class="px-4 py-4 text-right"><a class="font-label text-label-lg text-primary hover:underline" href="../05b-customer-profile/CustomerProfile.html">Open</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</main>
+</div>
+<!-- Add Customer Modal -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-on-surface/35" hidden="" id="add-modal">
+<div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+<h2 class="font-headline text-headline-md text-on-surface">Add Customer</h2>
+<button aria-label="Close" class="w-10 h-10 rounded border border-outline-variant flex items-center justify-center" onclick="closeAddModal()" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<label class="flex flex-col gap-1.5">
+<span class="font-label text-label-md text-on-surface">Customer Name</span>
+<input class="min-h-12 px-3 rounded border border-outline text-body-md" placeholder="e.g. Debashis Roy" type="text"/>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="font-label text-label-md text-on-surface">Phone Number</span>
+<input class="min-h-12 px-3 rounded border border-outline text-body-md tabular-nums" placeholder="98300 00000" type="tel"/>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="font-label text-label-md text-on-surface">Preferred Language</span>
+<select class="min-h-12 px-3 rounded border border-outline text-body-md">
+<option>Bengali (বাংলা)</option>
+<option>English</option>
+<option>Hindi (हिन्दी)</option>
+</select>
+</label>
+<div class="flex justify-end gap-3 pt-2">
+<button class="min-h-12 px-4 py-2 rounded border border-outline-variant font-label text-label-lg" onclick="closeAddModal()" type="button">Cancel</button>
+<button class="min-h-12 px-5 py-2 rounded bg-primary text-on-primary font-label text-label-lg" onclick="closeAddModal()" type="button">Save Customer</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+    function filterCustomers() {
+      const q = document.getElementById('cust-search').value.toLowerCase();
+      document.querySelectorAll('#cust-tbody tr').forEach(tr => {
+        tr.hidden = !tr.textContent.toLowerCase().includes(q);
+      });
+    }
+    function setFilter(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn min-h-12 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md';
+      });
+      btn.className = 'filter-btn min-h-12 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md';
+      document.querySelectorAll('#cust-tbody tr').forEach(tr => {
+        if (type === 'all') tr.hidden = false;
+        else if (type === 'outstanding') tr.hidden = parseInt(tr.dataset.due, 10) === 0;
+        else if (type === 'recent') tr.hidden = tr.dataset.recent !== '1';
+      });
+    }
+    function openAddModal() { document.getElementById('add-modal').hidden = false; }
+    function closeAddModal() { document.getElementById('add-modal').hidden = true; }
+    function toggleMobileMenu() {
+      const aside = document.getElementById('app-sidebar');
+      aside.classList.toggle('hidden');
+      aside.classList.toggle('fixed');
+      aside.classList.toggle('inset-y-0');
+      aside.classList.toggle('left-0');
+      aside.classList.toggle('z-40');
+    }
+  </script>
+<nav aria-label="Main navigation" class="hisab-dock">
+<a aria-label="Overview" class="hisab-dock-item" data-dock="overview" href="../01-dashboard/MainDashboard.html">
+<span aria-hidden="true" class="material-symbols-outlined">space_dashboard</span><span>Home</span>
+</a>
+<a aria-label="Orders" class="hisab-dock-item" data-dock="orders" href="../02-orders-inbox/OrdersInbox.html">
+<span aria-hidden="true" class="material-symbols-outlined">inbox</span><span>Orders</span>
+</a>
+<a aria-label="Today" class="hisab-dock-item" data-dock="today" href="../08-todays-work/TodaysWork.html">
+<span aria-hidden="true" class="material-symbols-outlined">checklist</span><span>Today</span>
+</a>
+<a aria-label="Create new order" class="hisab-dock-add" href="../03-repeat-order-draft/RepeatOrderDraft.html" title="New order">
+<span aria-hidden="true" class="material-symbols-outlined">add</span>
+</a>
+<a aria-label="Customers" class="hisab-dock-item" data-dock="customers" href="../05-customer-directory/CustomerDirectory.html">
+<span aria-hidden="true" class="material-symbols-outlined">group</span><span>Customers</span>
+</a>
+<a aria-label="Khata" class="hisab-dock-item" data-dock="khata" href="../06-khata-ledger/KhataLedger.html">
+<span aria-hidden="true" class="material-symbols-outlined">menu_book</span><span>Khata</span>
+</a>
+<div class="hisab-dock-more-wrap">
+<button aria-controls="hisab-more-menu" aria-expanded="false" aria-label="More pages" class="hisab-dock-item hisab-dock-more" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">more_horiz</span><span>More</span>
+</button>
+<div class="hisab-more-menu" hidden="" id="hisab-more-menu">
+<a href="../11-products/Products.html"><span aria-hidden="true" class="material-symbols-outlined">inventory_2</span>Products</a>
+<a href="../10-settings/Settings.html"><span aria-hidden="true" class="material-symbols-outlined">settings</span>Settings</a>
+<a href="../index.html"><span aria-hidden="true" class="material-symbols-outlined">logout</span>Sign out</a>
+</div>
+</div>
+</nav><script defer="True" src="../assets/hisab-ui.js"></script></body></html>

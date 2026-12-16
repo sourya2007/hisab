@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<!-- 01 — Main Dashboard -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Overview — Hisab (হিসাব)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315B45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CDFCDE',
+        'on-primary-container': '#002112',
+        'terracotta': '#B96348',
+        'secondary': '#78311A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE8',
+        'on-secondary-container': '#3A0B00',
+        'soft-beige': '#E8D9B9',
+        'on-soft-beige': '#24251F',
+        'surface': '#F7F6F0',
+        'on-surface': '#24251F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F0E5',
+        'surface-container': '#ECE7DA',
+        'surface-container-high': '#E6E2D7',
+        'on-surface-variant': '#716F66',
+        'outline': '#79776E',
+        'outline-variant': '#E7E3D8',
+        'success': '#1D5035',
+        'on-success': '#FFFFFF',
+        'success-container': '#C6FED8',
+        'on-success-container': '#002111',
+        'warning': '#6B3B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEE1',
+        'on-warning-container': '#2D1600',
+        'error': '#85221D',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'bengali-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+<link href="../assets/hisab-ui.css" rel="stylesheet"/><meta content="#F7F6F0" name="theme-color"/></head>
+<body class="bg-surface text-on-surface font-body antialiased" data-hisab-page="overview">
+<div class="min-h-screen flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Left Sidebar (Desktop 240px) -->
+
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0 pb-32">
+<!-- Top Navigation -->
+<header class="bg-surface-container-lowest border-b border-outline-variant px-4 lg:px-6 min-h-16 flex flex-wrap items-center justify-between gap-3 py-2">
+<div class="flex items-center gap-3">
+
+<div>
+<p class="font-title text-title-md text-on-surface">Maa Annapurna Stores</p>
+<p class="font-body text-label-md text-on-surface-variant hidden sm:block">Kolkata, West Bengal</p>
+</div>
+</div>
+<div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+<div class="relative hidden md:block w-64">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full min-h-12 pl-10 pr-3 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" placeholder="Search customer or order..." type="search"/>
+</div>
+<!-- Language Switcher -->
+<div aria-label="Language switcher" class="inline-flex rounded border border-outline-variant bg-surface p-0.5" role="group">
+<button class="px-2.5 py-1.5 rounded-sm font-label text-label-md bg-primary text-on-primary" id="lang-en" onclick="setLang('en')" type="button">EN</button>
+<button class="px-2.5 py-1.5 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-low" id="lang-bn" onclick="setLang('bn')" type="button">বাংলা</button>
+<button class="px-2.5 py-1.5 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-low" id="lang-hi" onclick="setLang('hi')" type="button">हिन्दी</button>
+</div>
+<a aria-label="Notifications" class="relative inline-flex items-center justify-center w-12 h-12 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low" href="../02-orders-inbox/OrdersInbox.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="w-2 h-2 rounded-full bg-terracotta absolute top-3 right-3"></span>
+</a>
+<a class="hidden sm:inline-flex items-center gap-2 min-h-12 px-3 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low" href="../10-settings/Settings.html">
+<span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">R</span>
+<span class="font-label text-label-md text-on-surface">Rohan</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 min-h-12 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../03-repeat-order-draft/RepeatOrderDraft.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">add</span>
+<span data-design-text-token="label-lg" data-i18n="new_order">New Order</span>
+</a>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-4 lg:p-6 max-w-[1200px] w-full mx-auto flex flex-col gap-6 hisab-main" data-page-ornament="alpana">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline text-display-lg text-on-surface" data-i18n="greeting">Good morning, Rohan.</h1>
+<p class="font-body text-body-lg text-on-surface-variant" data-i18n="subgreeting">Here's what needs your attention today.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<a class="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" href="../07-record-payment/RecordPayment.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-primary">payments</span>
+<span data-design-text-token="label-lg" data-i18n="record_payment">Record Payment</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="../03-repeat-order-draft/RepeatOrderDraft.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">add</span>
+<span data-design-text-token="label-lg" data-i18n="new_order">New Order</span>
+</a>
+</div>
+</div>
+<!-- Priority Incoming Message Preview (Central Experience) -->
+<section aria-label="New message needing attention" class="bg-soft-beige/50 border border-outline-variant rounded-md p-4 lg:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-center shrink-0 text-terracotta">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">chat_bubble</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label text-label-md px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container">New Message · Demo</span>
+<span class="font-body text-label-md text-on-surface">16 Dec 2026</span>
+</div>
+<p class="font-title text-title-lg text-on-surface">Maya Das — "Same as last time, plus 2 kg atta."</p>
+<p class="font-body text-body-md text-on-surface">Previous order (09 Dec 2026) found · Previous balance: ₹450</p>
+</div>
+</div>
+<a class="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg shrink-0 hover:opacity-95" href="../03-repeat-order-draft/RepeatOrderDraft.html">
+<span>Process message</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+</section>
+<!-- 4 Summary Metrics -->
+<section aria-label="Today's summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+<a class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-2 hover:bg-surface-container-low transition-colors" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" href="../08-todays-work/TodaysWork.html">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg" data-i18n="metric_deliver">Orders to Deliver</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-primary">local_shipping</span>
+</div>
+<p class="font-headline text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">4</p>
+<p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">2 ready · 2 packing</p>
+</a>
+<a class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-2 hover:bg-surface-container-low transition-colors" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" href="../08-todays-work/TodaysWork.html#collections">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg" data-i18n="metric_collect">Money to Collect Today</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-terracotta">payments</span>
+</div>
+<p class="font-headline text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">₹1,850</p>
+<p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">3 customers due today</p>
+</a>
+<a class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-2 hover:bg-surface-container-low transition-colors" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" href="../06-khata-ledger/KhataLedger.html">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg" data-i18n="metric_outstanding">Total Outstanding</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-secondary">account_balance_wallet</span>
+</div>
+<p class="font-headline text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">₹14,620</p>
+<p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Across 9 active khatas</p>
+</a>
+<a class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-2 hover:bg-surface-container-low transition-colors" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" href="../02-orders-inbox/OrdersInbox.html">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg" data-i18n="metric_messages">New Customer Messages</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-primary">mark_chat_unread</span>
+</div>
+<p class="font-headline text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">3</p>
+<p class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Maya Das &amp; 2 others</p>
+</a>
+</section>
+<!-- Main Working Sections: A. Today's Deliveries & B. Collections to Make -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- A. TODAY'S DELIVERIES -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-md flex flex-col">
+<div class="p-5 border-b border-outline-variant flex items-center justify-between gap-3">
+<div>
+<h2 class="font-headline text-headline-md text-on-surface" data-i18n="sec_deliveries">Today's Deliveries</h2>
+<p class="font-body text-label-md text-on-surface-variant">আজকের ডেলিভারি · 16 Dec 2026</p>
+</div>
+<a class="font-label text-label-lg text-primary hover:underline" href="../08-todays-work/TodaysWork.html">View all</a>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<div class="p-4 lg:p-5 flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title text-title-md text-on-surface">Priya Sharma</span>
+<span class="font-label text-label-md text-on-surface-variant tabular-nums">#ORD-1047</span>
+</div>
+<p class="font-body text-body-md text-on-surface-variant">Atta 5 kg, Toor Dal 2 kg, Sugar 2 kg</p>
+<p class="font-body text-label-md text-on-surface-variant mt-1">11:30 AM – 12:30 PM</p>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-warning-container text-on-warning-container font-label text-label-md shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">local_shipping</span>
+<span>Out for delivery</span>
+</span>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<a class="inline-flex items-center justify-center min-h-12 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low" href="../04-order-details/OrderDetails.html">View order</a>
+<button class="inline-flex items-center justify-center gap-1.5 min-h-12 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95" onclick="markDelivered(this)" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Mark delivered</span>
+</button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="p-4 lg:p-5 flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-title text-title-md text-on-surface">Subrata Chatterjee</span>
+<span class="font-label text-label-md text-on-surface-variant tabular-nums">#ORD-1045</span>
+</div>
+<p class="font-body text-body-md text-on-surface-variant">Gobindobhog Rice 3 kg, Ghee 500 ml</p>
+<p class="font-body text-label-md text-on-surface-variant mt-1">1:00 PM – 2:00 PM</p>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface font-label text-label-md shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">inventory</span>
+<span>Confirmed</span>
+</span>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<a class="inline-flex items-center justify-center min-h-12 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low" href="../04-order-details/OrderDetails.html">View order</a>
+<button class="inline-flex items-center justify-center gap-1.5 min-h-12 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95" onclick="markDelivered(this)" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Mark delivered</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- B. COLLECTIONS TO MAKE -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-md flex flex-col">
+<div class="p-5 border-b border-outline-variant flex items-center justify-between gap-3">
+<div>
+<h2 class="font-headline text-headline-md text-on-surface" data-i18n="sec_collections">Collections to Make</h2>
+<p class="font-body text-label-md text-on-surface-variant">বাকি টাকা আদায় · Customer dues</p>
+</div>
+<a class="font-label text-label-lg text-primary hover:underline" href="../06-khata-ledger/KhataLedger.html">Open Khata</a>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Collection 1: Maya Das -->
+<div class="p-4 lg:p-5 flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<a class="font-title text-title-md text-on-surface hover:text-primary hover:underline" href="../05b-customer-profile/CustomerProfile.html">Maya Das</a>
+<span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-surface font-label text-label-md">Bengali · বাংলা</span>
+</div>
+<p class="font-body text-body-md text-on-surface-variant">Order #ORD-1042 (09 Dec 2026)</p>
+<p class="font-body text-label-md text-on-surface-variant mt-1">Due: Today, 16 Dec 2026</p>
+</div>
+<span class="font-headline text-headline-md text-secondary tabular-nums">₹450</span>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<a class="inline-flex items-center justify-center min-h-12 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95" href="../07-record-payment/RecordPayment.html">Record payment</a>
+<a class="inline-flex items-center justify-center min-h-12 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low" href="../09-payment-reminder/PaymentReminderComposer.html">Draft reminder</a>
+</div>
+</div>
+<!-- Collection 2: Ananya Sen -->
+<div class="p-4 lg:p-5 flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<a class="font-title text-title-md text-on-surface hover:text-primary hover:underline" href="../05-customer-directory/CustomerDirectory.html">Ananya Sen</a>
+<span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-surface font-label text-label-md">Bengali · বাংলা</span>
+</div>
+<p class="font-body text-body-md text-on-surface-variant">Order #ORD-1046 (15 Dec 2026)</p>
+<p class="font-body text-label-md text-on-surface-variant mt-1">Due: Today, 16 Dec 2026</p>
+</div>
+<span class="font-headline text-headline-md text-secondary tabular-nums">₹780</span>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<a class="inline-flex items-center justify-center min-h-12 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95" href="../07-record-payment/RecordPayment.html">Record payment</a>
+<a class="inline-flex items-center justify-center min-h-12 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low" href="../09-payment-reminder/PaymentReminderComposer.html">Draft reminder</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- C. RECENT ACTIVITY -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-md p-5">
+<div class="flex items-center justify-between gap-3 mb-4">
+<h2 class="font-headline text-headline-md text-on-surface" data-i18n="sec_activity">Recent Activity</h2>
+<span class="font-label text-label-md text-on-surface-variant">Demo shop log</span>
+</div>
+<ul class="divide-y divide-outline-variant">
+<li class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-terracotta">chat</span>
+<div>
+<p class="font-body text-body-md text-on-surface">Order message received from <strong class="font-semibold">Maya Das</strong></p>
+<p class="font-body text-label-md text-on-surface-variant">"Same as last time, plus 2 kg atta."</p>
+</div>
+</div>
+<span class="font-label text-label-md text-on-surface-variant shrink-0">10:15 AM</span>
+</li>
+<li class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-success">payments</span>
+<div>
+<p class="font-body text-body-md text-on-surface">Payment recorded from <strong class="font-semibold">Ramesh Agarwal</strong> — <span class="tabular-nums font-semibold">₹1,200</span> (UPI)</p>
+<p class="font-body text-label-md text-on-surface-variant">Khata balance settled to ₹0</p>
+</div>
+</div>
+<span class="font-label text-label-md text-on-surface-variant shrink-0">9:40 AM</span>
+</li>
+<li class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-primary">local_shipping</span>
+<div>
+<p class="font-body text-body-md text-on-surface">Order #ORD-1044 delivered to <strong class="font-semibold">Ramesh Agarwal</strong></p>
+</div>
+</div>
+<span class="font-label text-label-md text-on-surface-variant shrink-0">Yesterday</span>
+</li>
+<li class="py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant">edit_note</span>
+<div>
+<p class="font-body text-body-md text-on-surface">Bengali payment reminder drafted for <strong class="font-semibold">Subrata Chatterjee</strong></p>
+</div>
+</div>
+<span class="font-label text-label-md text-on-surface-variant shrink-0">Yesterday</span>
+</li>
+</ul>
+</section>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+
+</div>
+<script>
+    const translations = {
+      en: {
+        nav_overview: 'Overview', nav_orders: 'Orders & Messages', nav_today: 'Today', nav_customers: 'Customers', nav_khata: 'Khata', nav_products: 'Products', nav_settings: 'Settings',
+        greeting: 'Good morning, Rohan.', subgreeting: "Here's what needs your attention today.", new_order: 'New Order', record_payment: 'Record Payment',
+        metric_deliver: 'Orders to Deliver', metric_collect: 'Money to Collect Today', metric_outstanding: 'Total Outstanding', metric_messages: 'New Customer Messages',
+        sec_deliveries: "Today's Deliveries", sec_collections: 'Collections to Make', sec_activity: 'Recent Activity'
+      },
+      bn: {
+        nav_overview: 'ড্যাশবোর্ড', nav_orders: 'অর্ডার ও মেসেজ', nav_today: 'আজকের কাজ', nav_customers: 'ক্রেতা', nav_khata: 'খাতা', nav_products: 'পণ্য', nav_settings: 'সেটিংস',
+        greeting: 'সুপ্রভাত, রোহন।', subgreeting: 'আজ আপনার কী কী কাজ আছে দেখে নিন।', new_order: 'নতুন অর্ডার', record_payment: 'পেমেন্ট লিখুন',
+        metric_deliver: 'আজকের ডেলিভারি', metric_collect: 'আজ আদায় করতে হবে', metric_outstanding: 'মোট বাকি', metric_messages: 'নতুন ক্রেতার মেসেজ',
+        sec_deliveries: 'আজকের ডেলিভারি', sec_collections: 'বাকি টাকা আদায়', sec_activity: 'সাম্প্রতিক কাজ'
+      },
+      hi: {
+        nav_overview: 'डैशबोर्ड', nav_orders: 'ऑर्डर और संदेश', nav_today: 'आज का काम', nav_customers: 'ग्राहक', nav_khata: 'खाता', nav_products: 'सामान', nav_settings: 'सेटिंग्स',
+        greeting: 'सुप्रभात, रोहन।', subgreeting: 'आज आपके ध्यान देने योग्य काम यहाँ हैं।', new_order: 'नया ऑर्डर', record_payment: 'भुगतान दर्ज करें',
+        metric_deliver: 'आज की डिलीवरी', metric_collect: 'आज वसूलना है', metric_outstanding: 'कुल बकाया', metric_messages: 'नए ग्राहक संदेश',
+        sec_deliveries: 'आज की डिलीवरी', sec_collections: 'बकाया वसूली', sec_activity: 'हाल की गतिविधि'
+      }
+    };
+    function setLang(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) el.textContent = translations[lang][key];
+      });
+      ['en', 'bn', 'hi'].forEach(l => {
+        const btn = document.getElementById('lang-' + l);
+        if (l === lang) {
+          btn.className = 'px-2.5 py-1.5 rounded-sm font-label text-label-md bg-primary text-on-primary';
+        } else {
+          btn.className = 'px-2.5 py-1.5 rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container-low';
+        }
+      });
+    }
+    function markDelivered(btn) {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">done_all</span><span>Delivered</span>';
+      btn.className = 'inline-flex items-center justify-center gap-1.5 min-h-12 px-4 py-2 rounded bg-success-container text-on-success-container font-label text-label-md';
+      btn.disabled = true;
+    }
+    function toggleMobileMenu() {
+      const aside = document.getElementById('app-sidebar');
+      aside.classList.toggle('hidden');
+      aside.classList.toggle('fixed');
+      aside.classList.toggle('inset-y-0');
+      aside.classList.toggle('left-0');
+      aside.classList.toggle('z-40');
+    }
+  </script>
+<nav aria-label="Main navigation" class="hisab-dock">
+<a aria-label="Overview" class="hisab-dock-item" data-dock="overview" href="../01-dashboard/MainDashboard.html">
+<span aria-hidden="true" class="material-symbols-outlined">space_dashboard</span><span>Home</span>
+</a>
+<a aria-label="Orders" class="hisab-dock-item" data-dock="orders" href="../02-orders-inbox/OrdersInbox.html">
+<span aria-hidden="true" class="material-symbols-outlined">inbox</span><span>Orders</span>
+</a>
+<a aria-label="Today" class="hisab-dock-item" data-dock="today" href="../08-todays-work/TodaysWork.html">
+<span aria-hidden="true" class="material-symbols-outlined">checklist</span><span>Today</span>
+</a>
+<a aria-label="Create new order" class="hisab-dock-add" href="../03-repeat-order-draft/RepeatOrderDraft.html" title="New order">
+<span aria-hidden="true" class="material-symbols-outlined">add</span>
+</a>
+<a aria-label="Customers" class="hisab-dock-item" data-dock="customers" href="../05-customer-directory/CustomerDirectory.html">
+<span aria-hidden="true" class="material-symbols-outlined">group</span><span>Customers</span>
+</a>
+<a aria-label="Khata" class="hisab-dock-item" data-dock="khata" href="../06-khata-ledger/KhataLedger.html">
+<span aria-hidden="true" class="material-symbols-outlined">menu_book</span><span>Khata</span>
+</a>
+<div class="hisab-dock-more-wrap">
+<button aria-controls="hisab-more-menu" aria-expanded="false" aria-label="More pages" class="hisab-dock-item hisab-dock-more" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">more_horiz</span><span>More</span>
+</button>
+<div class="hisab-more-menu" hidden="" id="hisab-more-menu">
+<a href="../11-products/Products.html"><span aria-hidden="true" class="material-symbols-outlined">inventory_2</span>Products</a>
+<a href="../10-settings/Settings.html"><span aria-hidden="true" class="material-symbols-outlined">settings</span>Settings</a>
+<a href="../index.html"><span aria-hidden="true" class="material-symbols-outlined">logout</span>Sign out</a>
+</div>
+</div>
+</nav><script defer="True" src="../assets/hisab-ui.js"></script></body></html>

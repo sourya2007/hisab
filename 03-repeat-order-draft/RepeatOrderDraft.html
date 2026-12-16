@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<!-- 03 — Repeat Order Draft -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Repeat Order Draft — Hisab (হিসাব)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315B45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CDFCDE',
+        'on-primary-container': '#002112',
+        'terracotta': '#B96348',
+        'secondary': '#78311A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE8',
+        'on-secondary-container': '#3A0B00',
+        'soft-beige': '#E8D9B9',
+        'on-soft-beige': '#24251F',
+        'surface': '#F7F6F0',
+        'on-surface': '#24251F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F0E5',
+        'surface-container': '#ECE7DA',
+        'surface-container-high': '#E6E2D7',
+        'on-surface-variant': '#716F66',
+        'outline': '#79776E',
+        'outline-variant': '#E7E3D8',
+        'success': '#1D5035',
+        'on-success': '#FFFFFF',
+        'success-container': '#C6FED8',
+        'on-success-container': '#002111',
+        'warning': '#6B3B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEE1',
+        'on-warning-container': '#2D1600',
+        'error': '#85221D',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'bengali-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+<link href="../assets/hisab-ui.css" rel="stylesheet"/><meta content="#F7F6F0" name="theme-color"/></head>
+<body class="bg-surface text-on-surface font-body antialiased" data-hisab-page="orders">
+<div class="min-h-screen flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Left Sidebar -->
+
+<!-- Main Workspace -->
+<div class="flex-1 flex flex-col min-w-0 pb-32">
+<header class="bg-surface-container-lowest border-b border-outline-variant px-4 lg:px-6 min-h-16 flex flex-wrap items-center justify-between gap-3 py-2">
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center gap-2 min-h-12 px-3 rounded border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low" href="../02-orders-inbox/OrdersInbox.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back to Inbox</span>
+</a>
+<div>
+<p class="font-title text-title-md text-on-surface">Repeat Order Draft</p>
+<p class="font-body text-label-md text-on-surface-variant">Draft #ORD-1048 · Not confirmed yet</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1.5 rounded bg-warning-container text-on-warning-container font-label text-label-md">Draft — Awaiting Shopkeeper Review</span>
+</div>
+</header>
+<main class="flex-1 p-4 lg:p-6 max-w-[1200px] w-full mx-auto flex flex-col gap-5 hisab-main" data-page-ornament="alpana">
+<!-- Top Banner: Customer history found -->
+<div class="bg-primary-container/60 border border-outline-variant rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span aria-hidden="true" class="material-symbols-outlined text-[24px] text-primary">verified</span>
+<div>
+<p class="font-title text-title-md text-on-primary-container">Customer history found — Maya Das (98765 43210)</p>
+<p class="font-body text-body-md text-on-primary-container">Hisab used Maya's previous order to prepare this draft. Please review before confirming.</p>
+</div>
+</div>
+<button class="inline-flex items-center justify-center gap-1.5 min-h-12 px-4 py-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md shrink-0 hover:bg-surface-container-low" onclick="openMemoryDrawer()" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">history</span>
+<span>View remembered details</span>
+</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Memory / Context Panel -->
+<section class="lg:col-span-4 flex flex-col gap-4">
+<!-- Original Message -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5 flex flex-col gap-2">
+<span class="font-label text-label-md text-on-surface-variant">Original message · 16 Dec 2026</span>
+<p class="font-title text-title-lg text-on-surface">"Same as last time, plus 2 kg atta."</p>
+</div>
+<!-- Based on Maya's Previous Order -->
+<div class="bg-surface-container-low border border-outline-variant rounded-md p-5 flex flex-col gap-4">
+<div class="flex items-start justify-between gap-2">
+<div>
+<h2 class="font-title text-title-md text-on-surface">Based on Maya's previous order</h2>
+<p class="font-body text-label-md text-on-surface">09 December 2026 · #ORD-1042</p>
+</div>
+<span class="px-2 py-0.5 rounded-sm bg-soft-beige text-on-soft-beige font-label text-label-md">Source</span>
+</div>
+<ul class="divide-y divide-outline-variant text-body-md text-on-surface">
+<li class="py-2 flex justify-between"><span>Rice</span><span class="tabular-nums">5 kg</span></li>
+<li class="py-2 flex justify-between"><span>Atta</span><span class="tabular-nums">2 kg</span></li>
+<li class="py-2 flex justify-between"><span>Mustard oil</span><span class="tabular-nums">1 litre</span></li>
+<li class="py-2 flex justify-between"><span>Masoor dal</span><span class="tabular-nums">2 kg</span></li>
+</ul>
+<div class="pt-2 border-t border-outline-variant flex items-center justify-between">
+<span class="font-label text-label-md text-on-surface">Previous total: ₹900 (Paid ₹450)</span>
+</div>
+<a class="inline-flex items-center justify-center gap-2 min-h-12 px-4 py-2 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low" href="../04-order-details/OrderDetails.html">
+<span>View Previous Order</span>
+</a>
+</div>
+</section>
+<!-- Right Column: Editable New Order Draft + Separate Previous Balance -->
+<section class="lg:col-span-8 flex flex-col gap-5">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+<div class="p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
+<div>
+<h1 class="font-headline text-headline-md text-on-surface">NEW ORDER DRAFT</h1>
+<p class="font-body text-label-md text-on-surface-variant">Edit quantities, prices, or add items before confirming</p>
+</div>
+<button class="inline-flex items-center justify-center gap-1.5 min-h-12 px-4 py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low" onclick="addItemRow()" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span>
+<span>Add item</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-4 py-3 font-label text-label-md text-on-surface" scope="col">Item</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface" scope="col">Quantity</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface" scope="col">Unit Price (₹)</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface text-right" scope="col">Line Total</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface text-right" scope="col">Remove</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="draft-rows">
+<tr>
+<td class="px-4 py-3 font-body text-body-md text-on-surface">Rice</td>
+<td class="px-4 py-3">
+<div class="inline-flex items-center gap-2">
+<input class="qty-input w-20 min-h-12 px-3 rounded border border-outline bg-surface-container-lowest text-body-md tabular-nums" min="1" onchange="recalc()" type="number" value="5"/>
+<span class="text-label-md text-on-surface-variant">kg</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<input class="price-input w-24 min-h-12 px-3 rounded border border-outline bg-surface-container-lowest text-body-md tabular-nums" min="1" onchange="recalc()" type="number" value="60"/>
+</td>
+<td class="px-4 py-3 text-right font-title text-title-md text-on-surface tabular-nums line-total">₹300</td>
+<td class="px-4 py-3 text-right">
+<button aria-label="Remove Rice" class="w-10 h-10 rounded hover:bg-surface-container-low text-on-surface-variant" onclick="removeRow(this)" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<tr class="bg-soft-beige/25">
+<td class="px-4 py-3">
+<span class="font-body text-body-md text-on-surface font-medium">Atta</span>
+<span class="ml-2 px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-md">+2 kg added</span>
+</td>
+<td class="px-4 py-3">
+<div class="inline-flex items-center gap-2">
+<input class="qty-input w-20 min-h-12 px-3 rounded border border-primary bg-surface-container-lowest text-body-md tabular-nums font-semibold" min="1" onchange="recalc()" type="number" value="4"/>
+<span class="text-label-md text-on-surface-variant">kg</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<input class="price-input w-24 min-h-12 px-3 rounded border border-outline bg-surface-container-lowest text-body-md tabular-nums" min="1" onchange="recalc()" type="number" value="50"/>
+</td>
+<td class="px-4 py-3 text-right font-title text-title-md text-on-surface tabular-nums line-total">₹200</td>
+<td class="px-4 py-3 text-right">
+<button aria-label="Remove Atta" class="w-10 h-10 rounded hover:bg-surface-container-low text-on-surface-variant" onclick="removeRow(this)" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="px-4 py-3 font-body text-body-md text-on-surface">Mustard oil</td>
+<td class="px-4 py-3">
+<div class="inline-flex items-center gap-2">
+<input class="qty-input w-20 min-h-12 px-3 rounded border border-outline bg-surface-container-lowest text-body-md tabular-nums" min="1" onchange="recalc()" type="number" value="1"/>
+<span class="text-label-md text-on-surface-variant">litre</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<input class="price-input w-24 min-h-12 px-3 rounded border border-outline bg-surface-container-lowest text-body-md tabular-nums" min="1" onchange="recalc()" type="number" value="180"/>
+</td>
+<td class="px-4 py-3 text-right font-title text-title-md text-on-surface tabular-nums line-total">₹180</td>
+<td class="px-4 py-3 text-right">
+<button aria-label="Remove Mustard oil" class="w-10 h-10 rounded hover:bg-surface-container-low text-on-surface-variant" onclick="removeRow(this)" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<tr>
+<td class="px-4 py-3 font-body text-body-md text-on-surface">Masoor dal</td>
+<td class="px-4 py-3">
+<div class="inline-flex items-center gap-2">
+<input class="qty-input w-20 min-h-12 px-3 rounded border border-outline bg-surface-container-lowest text-body-md tabular-nums" min="1" onchange="recalc()" type="number" value="2"/>
+<span class="text-label-md text-on-surface-variant">kg</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<input class="price-input w-24 min-h-12 px-3 rounded border border-outline bg-surface-container-lowest text-body-md tabular-nums" min="1" onchange="recalc()" type="number" value="160"/>
+</td>
+<td class="px-4 py-3 text-right font-title text-title-md text-on-surface tabular-nums line-total">₹320</td>
+<td class="px-4 py-3 text-right">
+<button aria-label="Remove Masoor dal" class="w-10 h-10 rounded hover:bg-surface-container-low text-on-surface-variant" onclick="removeRow(this)" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Clear Summary: New Order vs Previous Outstanding (NEVER MERGED) -->
+<div class="p-5 bg-surface-container-low border-t border-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-md p-4 flex items-center justify-between">
+<div>
+<p class="font-label text-label-md text-on-surface-variant">New order</p>
+<p class="font-body text-label-md text-on-surface-variant">16 December 2026</p>
+</div>
+<p class="font-headline text-display-lg text-primary tabular-nums" id="new-order-total">₹1,000</p>
+</div>
+<div class="bg-warning-container border border-outline-variant rounded-md p-4 flex items-center justify-between">
+<div>
+<p class="font-label text-label-md text-on-warning-container">Outstanding from previous order</p>
+<p class="font-body text-label-md text-on-warning-container">Kept separate · 09 Dec 2026</p>
+</div>
+<p class="font-headline text-display-lg text-on-warning-container tabular-nums">₹450</p>
+</div>
+</div>
+<!-- Actions -->
+<div class="p-5 border-t border-outline-variant flex flex-wrap items-center justify-between gap-3">
+<p class="font-body text-body-md text-on-surface-variant" id="draft-status">Review quantities and confirm to create order #ORD-1048.</p>
+<div class="flex flex-wrap items-center gap-3">
+<button class="inline-flex items-center justify-center min-h-12 px-5 py-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low" onclick="saveDraft()" type="button">
+                    Save draft
+                  </button>
+<a class="inline-flex items-center justify-center gap-2 min-h-12 px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95" href="../04-order-details/OrderDetails.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">check</span>
+<span>Confirm order</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Drawer: View Remembered Details -->
+<div class="fixed inset-0 z-50 flex justify-end bg-on-surface/35" hidden="" id="memory-drawer">
+<div class="w-full max-w-md bg-surface-container-lowest border-l border-outline-variant min-h-screen p-6 flex flex-col justify-between gap-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<div class="flex flex-col gap-5">
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant">
+<h2 class="font-headline text-headline-md text-on-surface">Remembered Details</h2>
+<button aria-label="Close drawer" class="w-12 h-12 rounded border border-outline-variant flex items-center justify-center text-on-surface" onclick="closeMemoryDrawer()" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-md p-4">
+<p class="font-label text-label-md text-on-surface">Source Transaction</p>
+<p class="font-title text-title-md text-on-surface mt-1">Order #ORD-1042 · 09 December 2026</p>
+<p class="font-body text-body-md text-on-surface mt-1">Total ₹900 · Paid ₹450 · Balance ₹450</p>
+</div>
+<ul class="divide-y divide-outline-variant text-body-md">
+<li class="py-3 flex justify-between"><span>Rice (5 kg × ₹60)</span><span class="tabular-nums font-medium">₹300</span></li>
+<li class="py-3 flex justify-between"><span>Atta (2 kg × ₹50)</span><span class="tabular-nums font-medium">₹100</span></li>
+<li class="py-3 flex justify-between"><span>Mustard oil (1 litre × ₹180)</span><span class="tabular-nums font-medium">₹180</span></li>
+<li class="py-3 flex justify-between"><span>Masoor dal (2 kg × ₹160)</span><span class="tabular-nums font-medium">₹320</span></li>
+</ul>
+</div>
+<div class="flex gap-3">
+<a class="flex-1 inline-flex items-center justify-center min-h-12 px-4 py-2 rounded border border-outline-variant text-on-surface font-label text-label-lg" href="../05b-customer-profile/CustomerProfile.html">Open Maya's Memory</a>
+<button class="inline-flex items-center justify-center min-h-12 px-5 py-2 rounded bg-primary text-on-primary font-label text-label-lg" onclick="closeMemoryDrawer()" type="button">Done</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+    function recalc() {
+      let sum = 0;
+      document.querySelectorAll('#draft-rows tr').forEach(tr => {
+        const q = parseFloat(tr.querySelector('.qty-input')?.value || 0);
+        const p = parseFloat(tr.querySelector('.price-input')?.value || 0);
+        const line = Math.round(q * p);
+        sum += line;
+        const cell = tr.querySelector('.line-total');
+        if (cell) cell.textContent = '₹' + line.toLocaleString('en-IN');
+      });
+      document.getElementById('new-order-total').textContent = '₹' + sum.toLocaleString('en-IN');
+    }
+    function removeRow(btn) {
+      btn.closest('tr').remove();
+      recalc();
+    }
+    function addItemRow() {
+      const tbody = document.getElementById('draft-rows');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="px-4 py-3"><input type="text" value="Sugar" class="w-36 min-h-12 px-3 rounded border border-outline bg-surface-container-lowest text-body-md"></td>
+        <td class="px-4 py-3"><div class="inline-flex items-center gap-2"><input type="number" value="1" min="1" onchange="recalc()" class="qty-input w-20 min-h-12 px-3 rounded border border-outline bg-surface-container-lowest text-body-md tabular-nums"><span class="text-label-md text-on-surface-variant">kg</span></div></td>
+        <td class="px-4 py-3"><input type="number" value="48" min="1" onchange="recalc()" class="price-input w-24 min-h-12 px-3 rounded border border-outline bg-surface-container-lowest text-body-md tabular-nums"></td>
+        <td class="px-4 py-3 text-right font-title text-title-md text-on-surface tabular-nums line-total">₹48</td>
+        <td class="px-4 py-3 text-right"><button type="button" onclick="removeRow(this)" aria-label="Remove item" class="w-10 h-10 rounded hover:bg-surface-container-low text-on-surface-variant"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span></button></td>`;
+      tbody.appendChild(tr);
+      recalc();
+    }
+    function saveDraft() {
+      document.getElementById('draft-status').textContent = 'Draft saved at 10:22 AM. You can confirm whenever ready.';
+    }
+    function openMemoryDrawer() { document.getElementById('memory-drawer').hidden = false; }
+    function closeMemoryDrawer() { document.getElementById('memory-drawer').hidden = true; }
+  </script>
+<nav aria-label="Main navigation" class="hisab-dock">
+<a aria-label="Overview" class="hisab-dock-item" data-dock="overview" href="../01-dashboard/MainDashboard.html">
+<span aria-hidden="true" class="material-symbols-outlined">space_dashboard</span><span>Home</span>
+</a>
+<a aria-label="Orders" class="hisab-dock-item" data-dock="orders" href="../02-orders-inbox/OrdersInbox.html">
+<span aria-hidden="true" class="material-symbols-outlined">inbox</span><span>Orders</span>
+</a>
+<a aria-label="Today" class="hisab-dock-item" data-dock="today" href="../08-todays-work/TodaysWork.html">
+<span aria-hidden="true" class="material-symbols-outlined">checklist</span><span>Today</span>
+</a>
+<a aria-label="Create new order" class="hisab-dock-add" href="../03-repeat-order-draft/RepeatOrderDraft.html" title="New order">
+<span aria-hidden="true" class="material-symbols-outlined">add</span>
+</a>
+<a aria-label="Customers" class="hisab-dock-item" data-dock="customers" href="../05-customer-directory/CustomerDirectory.html">
+<span aria-hidden="true" class="material-symbols-outlined">group</span><span>Customers</span>
+</a>
+<a aria-label="Khata" class="hisab-dock-item" data-dock="khata" href="../06-khata-ledger/KhataLedger.html">
+<span aria-hidden="true" class="material-symbols-outlined">menu_book</span><span>Khata</span>
+</a>
+<div class="hisab-dock-more-wrap">
+<button aria-controls="hisab-more-menu" aria-expanded="false" aria-label="More pages" class="hisab-dock-item hisab-dock-more" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">more_horiz</span><span>More</span>
+</button>
+<div class="hisab-more-menu" hidden="" id="hisab-more-menu">
+<a href="../11-products/Products.html"><span aria-hidden="true" class="material-symbols-outlined">inventory_2</span>Products</a>
+<a href="../10-settings/Settings.html"><span aria-hidden="true" class="material-symbols-outlined">settings</span>Settings</a>
+<a href="../index.html"><span aria-hidden="true" class="material-symbols-outlined">logout</span>Sign out</a>
+</div>
+</div>
+</nav><script defer="True" src="../assets/hisab-ui.js"></script></body></html>

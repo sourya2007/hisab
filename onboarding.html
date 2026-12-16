@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up your shop — Hisab</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet">
+<link rel="stylesheet" href="assets/hisab-ui.css">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,"Noto Sans Bengali","Noto Sans Devanagari",sans-serif}</style>
+</head>
+<body>
+<div class="setup-layout">
+ <aside class="setup-rail">
+  <div style="display:flex;align-items:center;gap:11px;font-size:21px;font-weight:650;letter-spacing:-.04em"> <span class="auth-brand-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3c3 5 4.8 8.8 4.8 12 0 3-2 5.1-4.8 5.1s-4.8-2.1-4.8-5.1C11.2 11.8 13 8 16 3Z" stroke="#F5E8D4" stroke-width="1.7"/><path d="M16 20c-4.5-3.8-8-4.4-11-3.5 1.1 4.6 4.5 7 11 7m0-3.5c4.5-3.8 8-4.4 11-3.5-1.1 4.6-4.5 7-11 7" stroke="#D89A7D" stroke-width="1.6" stroke-linecap="round"/></svg></span>Hisab <span style="font-weight:400;color:#e4d6c1">হিসাব</span></div>
+  <div>
+   <p style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#d4e1d2;font-weight:600;margin:0">LET'S GET YOUR SHOP READY</p>
+   <div class="setup-steps">
+    <div class="setup-step is-current" data-step-indicator="1"><span class="num">1</span><span>Language</span></div>
+    <div class="setup-step" data-step-indicator="2"><span class="num">2</span><span>Shop details</span></div>
+    <div class="setup-step" data-step-indicator="3"><span class="num">3</span><span>Preferences</span></div>
+    <div class="setup-step" data-step-indicator="4"><span class="num">4</span><span>Ready</span></div>
+   </div>
+  </div>
+  <p style="font-size:12px;color:rgba(255,255,255,.62);line-height:1.6;margin:0">A few small details now will make everyday hisaab easier later.</p>
+ </aside>
+ <main class="setup-content">
+  <div class="setup-panel">
+   <section data-step="1">
+    <div style="color:#B96348;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">STEP 01 · YOUR LANGUAGE</div>
+    <h1>Let's speak your language.</h1>
+    <p class="lead">Choose the language you would like to use in Hisab. You can change this anytime.</p>
+    <div class="setup-language-grid">
+     <button class="setup-language" type="button" aria-pressed="true" data-language="en" onclick="chooseLanguage('en',this)"><strong>English</strong><span>Simple and familiar</span></button>
+     <button class="setup-language" type="button" aria-pressed="false" data-language="bn" onclick="chooseLanguage('bn',this)"><strong>বাংলা</strong><span>আপনার নিজের ভাষায়</span></button>
+     <button class="setup-language" type="button" aria-pressed="false" data-language="hi" onclick="chooseLanguage('hi',this)"><strong>हिन्दी</strong><span>आसान और परिचित</span></button>
+    </div>
+    <div class="setup-actions"><span class="auth-muted">You can change this later.</span><button class="setup-primary" type="button" onclick="nextStep(2)">Continue <span aria-hidden="true">→</span></button></div>
+   </section>
+   <section data-step="2" hidden>
+    <div style="color:#B96348;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">STEP 02 · YOUR SHOP</div>
+    <h1>Tell us about your shop.</h1>
+    <p class="lead">This helps us organise orders and customer records around the way you work.</p>
+    <label class="setup-label" for="shopName">Shop name</label><input class="setup-input" id="shopName" placeholder="e.g. Maa Annapurna Stores" required>
+    <label class="setup-label" for="owner">Your name</label><input class="setup-input" id="owner" placeholder="Shop owner name" required>
+    <label class="setup-label" for="shopType">What kind of business do you run?</label>
+    <select class="setup-input" id="shopType"><option value="Kirana store">Kirana store</option><option value="Wholesale shop">Wholesale shop</option><option value="Home kitchen">Home kitchen</option><option value="Other retail shop">Other retail shop</option></select>
+    <label class="setup-label" for="city">City / town</label><input class="setup-input" id="city" value="Kolkata" placeholder="Your city">
+    <div class="setup-actions"><button class="setup-secondary" type="button" onclick="nextStep(1)">Back</button><button class="setup-primary" type="button" onclick="validateShop()">Continue →</button></div>
+   </section>
+   <section data-step="3" hidden>
+    <div style="color:#B96348;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">STEP 03 · PREFERENCES</div>
+    <h1>Make Hisab feel like yours.</h1>
+    <p class="lead">Choose how you prefer to communicate with customers and how the app should feel.</p>
+    <div class="setup-label">Default language for customer reminders</div>
+    <div class="setup-options" id="reminderLanguages">
+     <button class="setup-option" type="button" aria-pressed="true" onclick="selectOption(this,'reminder-language','bn')">বাংলা <span class="auth-muted">Bengali</span></button>
+     <button class="setup-option" type="button" aria-pressed="false" onclick="selectOption(this,'reminder-language','en')">English</button>
+     <button class="setup-option" type="button" aria-pressed="false" onclick="selectOption(this,'reminder-language','hi')">हिन्दी <span class="auth-muted">Hindi</span></button>
+    </div>
+    <div class="setup-label" style="margin-top:24px">Text size</div>
+    <div class="setup-options">
+     <button class="setup-option" aria-pressed="true" type="button" onclick="selectOption(this,'text-size','comfortable')">Comfortable <span class="auth-muted">Recommended</span></button>
+     <button class="setup-option" aria-pressed="false" type="button" onclick="selectOption(this,'text-size','larger')">Larger text</button>
+    </div>
+    <div class="setup-actions"><button class="setup-secondary" type="button" onclick="nextStep(2)">Back</button><button class="setup-primary" type="button" onclick="nextStep(4)">Review setup →</button></div>
+   </section>
+   <section data-step="4" hidden>
+    <div style="width:58px;height:58px;border-radius:18px;background:#edf3ed;color:#315B45;display:grid;place-items:center;margin-bottom:22px"><span class="material-symbols-outlined" style="font-size:30px">check_circle</span></div>
+    <div style="color:#B96348;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">ALL SET</div>
+    <h1>Your Hisab is ready.</h1>
+    <p class="lead">Your shop workspace is set up. You can change these details later in Settings.</p>
+    <div style="background:#fff;border:1px solid #e7e3d8;border-radius:16px;padding:20px;display:grid;gap:10px">
+     <div style="display:flex;justify-content:space-between;gap:10px"><span class="auth-muted">Shop</span><strong id="reviewShop">Maa Annapurna Stores</strong></div>
+     <div style="display:flex;justify-content:space-between;gap:10px"><span class="auth-muted">Owner</span><strong id="reviewOwner">Shop owner</strong></div>
+     <div style="display:flex;justify-content:space-between;gap:10px"><span class="auth-muted">Location</span><strong id="reviewCity">Kolkata</strong></div>
+     <div style="display:flex;justify-content:space-between;gap:10px"><span class="auth-muted">Language</span><strong id="reviewLanguage">English</strong></div>
+    </div>
+    <div class="setup-actions"><button class="setup-secondary" type="button" onclick="nextStep(3)">Back</button><button class="setup-primary" type="button" onclick="finishSetup()">Go to my dashboard →</button></div>
+   </section>
+  </div>
+ </main>
+</div>
+<script>
+const setup={language:'en',reminderLanguage:'bn',textSize:'comfortable'};
+function chooseLanguage(value,button){setup.language=value;document.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}
+function selectOption(button,key,value){setup[key.replace('-','')]=value;button.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));if(key==='reminder-language')setup.reminderLanguage=value;if(key==='text-size')setup.textSize=value;}
+function nextStep(n){document.querySelectorAll('[data-step]').forEach(s=>s.hidden=Number(s.dataset.step)!==n);document.querySelectorAll('[data-step-indicator]').forEach(el=>{const i=Number(el.dataset.stepIndicator);el.classList.toggle('is-current',i===n);el.classList.toggle('is-done',i<n);});window.scrollTo({top:0,behavior:'smooth'});}
+function validateShop(){const name=document.getElementById('shopName'),owner=document.getElementById('owner');if(!name.value.trim()){name.focus();name.reportValidity();return;}if(!owner.value.trim()){owner.focus();owner.reportValidity();return;}localStorage.setItem('hisab-shop-name',name.value.trim());localStorage.setItem('hisab-owner-name',owner.value.trim());localStorage.setItem('hisab-shop-type',document.getElementById('shopType').value);localStorage.setItem('hisab-city',document.getElementById('city').value.trim()||'Kolkata');nextStep(3);}
+function refreshReview(){document.getElementById('reviewShop').textContent=localStorage.getItem('hisab-shop-name')||'Maa Annapurna Stores';document.getElementById('reviewOwner').textContent=localStorage.getItem('hisab-owner-name')||'Shop owner';document.getElementById('reviewCity').textContent=localStorage.getItem('hisab-city')||'Kolkata';document.getElementById('reviewLanguage').textContent={en:'English',bn:'বাংলা',hi:'हिन्दी'}[setup.language];}
+const oldNext=nextStep;nextStep=function(n){if(n===4)refreshReview();oldNext(n);};
+function finishSetup(){localStorage.setItem('hisab-language',setup.language);localStorage.setItem('hisab-reminder-language',setup.reminderLanguage);localStorage.setItem('hisab-text-size',setup.textSize);localStorage.setItem('hisab-onboarding-complete','true');location.href='01-dashboard/MainDashboard.html';}
+const savedOwner=localStorage.getItem('hisab-owner-name');if(savedOwner)document.getElementById('owner').value=savedOwner;
+</script>
+</body></html>

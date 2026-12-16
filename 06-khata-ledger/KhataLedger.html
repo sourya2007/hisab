@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<!-- 06 — Khata & Ledger -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Khata / Ledger — Hisab (হিসাব)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#315B45',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CDFCDE',
+        'on-primary-container': '#002112',
+        'terracotta': '#B96348',
+        'secondary': '#78311A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE8',
+        'on-secondary-container': '#3A0B00',
+        'soft-beige': '#E8D9B9',
+        'on-soft-beige': '#24251F',
+        'surface': '#F7F6F0',
+        'on-surface': '#24251F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F0E5',
+        'surface-container': '#ECE7DA',
+        'surface-container-high': '#E6E2D7',
+        'on-surface-variant': '#716F66',
+        'outline': '#79776E',
+        'outline-variant': '#E7E3D8',
+        'success': '#1D5035',
+        'on-success': '#FFFFFF',
+        'success-container': '#C6FED8',
+        'on-success-container': '#002111',
+        'warning': '#6B3B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEEE1',
+        'on-warning-container': '#2D1600',
+        'error': '#85221D',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'bengali-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'hindi-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+<link href="../assets/hisab-ui.css" rel="stylesheet"/><meta content="#F7F6F0" name="theme-color"/></head>
+<body class="bg-surface text-on-surface font-body antialiased" data-hisab-page="khata">
+<div class="min-h-screen flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Left Sidebar -->
+
+<div class="flex-1 flex flex-col min-w-0 pb-32">
+<header class="bg-surface-container-lowest border-b border-outline-variant px-4 lg:px-6 min-h-16 flex flex-wrap items-center justify-between gap-3 py-2">
+<div class="flex items-center gap-3">
+
+<div>
+<p class="font-title text-title-md text-on-surface">Maa Annapurna Stores</p>
+<p class="font-body text-label-md text-on-surface-variant hidden sm:block">Kolkata, West Bengal</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<a class="inline-flex items-center justify-center gap-2 min-h-12 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg" href="../07-record-payment/RecordPayment.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">payments</span>
+<span>Record Payment</span>
+</a>
+</div>
+</header>
+<main class="flex-1 p-4 lg:p-6 max-w-[1200px] w-full mx-auto flex flex-col gap-6 hisab-main" data-page-ornament="alpana">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h1 class="font-headline text-headline-lg text-on-surface">Khata <span class="text-secondary font-normal">খাতা</span></h1>
+<p class="font-body text-body-md text-on-surface-variant">All customer balances and transactions in one place.</p>
+</div>
+<div class="relative w-full sm:w-72">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full min-h-12 pl-10 pr-4 py-2 rounded bg-surface-container-lowest border border-outline text-body-md" placeholder="Search customer balance..." type="search"/>
+</div>
+</div>
+<!-- 3 Summary Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5">
+<span class="font-label text-label-lg text-on-surface-variant">Total Outstanding</span>
+<p class="font-headline text-display-lg text-secondary tabular-nums mt-1">₹14,620</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5">
+<span class="font-label text-label-lg text-on-surface-variant">Money Received (This Month)</span>
+<p class="font-headline text-display-lg text-success tabular-nums mt-1">₹1,25,000</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-md p-5">
+<span class="font-label text-label-lg text-on-surface-variant">Recent Transactions</span>
+<p class="font-headline text-display-lg text-on-surface tabular-nums mt-1">28</p>
+</div>
+</div>
+<!-- Customer Balance List -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+<div class="p-5 border-b border-outline-variant flex items-center justify-between">
+<h2 class="font-headline text-headline-md text-on-surface">Customer Balances</h2>
+<span class="font-label text-label-md text-on-surface-variant">Click a customer to inspect ledger</span>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-4 py-3 font-label text-label-md text-on-surface">Customer</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface hidden md:table-cell">Last Transaction</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface text-right hidden sm:table-cell">Total Given</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface text-right hidden sm:table-cell">Total Received</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface text-right">Current Balance</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant tabular-nums">
+<tr class="bg-soft-beige/25">
+<td class="px-4 py-4 font-title text-title-md text-on-surface"><a class="text-primary hover:underline" href="../05b-customer-profile/CustomerProfile.html">Maya Das</a></td>
+<td class="px-4 py-4 text-body-md text-on-surface-variant hidden md:table-cell">09 Dec 2026 (Paid ₹450)</td>
+<td class="px-4 py-4 text-right text-body-md hidden sm:table-cell">₹6,450</td>
+<td class="px-4 py-4 text-right text-body-md text-success hidden sm:table-cell">₹6,000</td>
+<td class="px-4 py-4 text-right font-title text-title-md text-secondary">₹450</td>
+</tr>
+<tr>
+<td class="px-4 py-4 font-title text-title-md text-on-surface">Subrata Chatterjee</td>
+<td class="px-4 py-4 text-body-md text-on-surface-variant hidden md:table-cell">14 Dec 2026 (#ORD-1045)</td>
+<td class="px-4 py-4 text-right text-body-md hidden sm:table-cell">₹12,800</td>
+<td class="px-4 py-4 text-right text-body-md text-success hidden sm:table-cell">₹12,180</td>
+<td class="px-4 py-4 text-right font-title text-title-md text-secondary">₹620</td>
+</tr>
+<tr>
+<td class="px-4 py-4 font-title text-title-md text-on-surface">Ananya Sen</td>
+<td class="px-4 py-4 text-body-md text-on-surface-variant hidden md:table-cell">15 Dec 2026 (#ORD-1046)</td>
+<td class="px-4 py-4 text-right text-body-md hidden sm:table-cell">₹8,920</td>
+<td class="px-4 py-4 text-right text-body-md text-success hidden sm:table-cell">₹8,140</td>
+<td class="px-4 py-4 text-right font-title text-title-md text-secondary">₹780</td>
+</tr>
+<tr>
+<td class="px-4 py-4 font-title text-title-md text-on-surface">Ramesh Agarwal</td>
+<td class="px-4 py-4 text-body-md text-on-surface-variant hidden md:table-cell">16 Dec 2026 (Paid ₹1,200)</td>
+<td class="px-4 py-4 text-right text-body-md hidden sm:table-cell">₹24,500</td>
+<td class="px-4 py-4 text-right text-body-md text-success hidden sm:table-cell">₹24,500</td>
+<td class="px-4 py-4 text-right font-title text-title-md text-success">₹0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<!-- Detailed Customer Ledger View (Maya Das) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+<div class="p-5 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
+<div>
+<h2 class="font-headline text-headline-md text-on-surface">Detailed Ledger: Maya Das</h2>
+<p class="font-body text-label-md text-on-surface-variant">Clearly separates order charges, payments received, and running balance</p>
+</div>
+<a class="inline-flex items-center justify-center min-h-12 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md" href="../07-record-payment/RecordPayment.html">Record Payment for Maya</a>
+</div>
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-4 py-3 font-label text-label-md text-on-surface">Date</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface">Description</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface">Type</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface text-right">Debit (Charged)</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface text-right">Credit (Paid)</th>
+<th class="px-4 py-3 font-label text-label-md text-on-surface text-right">Running Balance</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant tabular-nums">
+<tr>
+<td class="px-4 py-4 text-body-md">09 Dec 2026</td>
+<td class="px-4 py-4 text-body-md">Payment received — Cash</td>
+<td class="px-4 py-4"><span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-md">Payment</span></td>
+<td class="px-4 py-4 text-right text-on-surface-variant">—</td>
+<td class="px-4 py-4 text-right text-success font-medium">₹450</td>
+<td class="px-4 py-4 text-right font-title text-title-md text-secondary">₹450</td>
+</tr>
+<tr>
+<td class="px-4 py-4 text-body-md">09 Dec 2026</td>
+<td class="px-4 py-4 text-body-md">Order #ORD-1042 (Rice, Atta, Mustard oil, Dal)</td>
+<td class="px-4 py-4"><span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-surface font-label text-label-md">Order</span></td>
+<td class="px-4 py-4 text-right font-medium">₹900</td>
+<td class="px-4 py-4 text-right text-on-surface-variant">—</td>
+<td class="px-4 py-4 text-right font-title text-title-md">₹900</td>
+</tr>
+<tr>
+<td class="px-4 py-4 text-body-md">01 Dec 2026</td>
+<td class="px-4 py-4 text-body-md">Previous month balance settled</td>
+<td class="px-4 py-4"><span class="px-2 py-0.5 rounded-sm bg-surface-container-low text-on-surface font-label text-label-md">Adjustment</span></td>
+<td class="px-4 py-4 text-right text-on-surface-variant">—</td>
+<td class="px-4 py-4 text-right text-success font-medium">₹1,100</td>
+<td class="px-4 py-4 text-right font-title text-title-md text-success">₹0</td>
+</tr>
+</tbody>
+</table>
+</section>
+</main>
+</div>
+</div>
+<script>
+    function toggleMobileMenu() {
+      const aside = document.getElementById('app-sidebar');
+      aside.classList.toggle('hidden');
+      aside.classList.toggle('fixed');
+      aside.classList.toggle('inset-y-0');
+      aside.classList.toggle('left-0');
+      aside.classList.toggle('z-40');
+    }
+  </script>
+<nav aria-label="Main navigation" class="hisab-dock">
+<a aria-label="Overview" class="hisab-dock-item" data-dock="overview" href="../01-dashboard/MainDashboard.html">
+<span aria-hidden="true" class="material-symbols-outlined">space_dashboard</span><span>Home</span>
+</a>
+<a aria-label="Orders" class="hisab-dock-item" data-dock="orders" href="../02-orders-inbox/OrdersInbox.html">
+<span aria-hidden="true" class="material-symbols-outlined">inbox</span><span>Orders</span>
+</a>
+<a aria-label="Today" class="hisab-dock-item" data-dock="today" href="../08-todays-work/TodaysWork.html">
+<span aria-hidden="true" class="material-symbols-outlined">checklist</span><span>Today</span>
+</a>
+<a aria-label="Create new order" class="hisab-dock-add" href="../03-repeat-order-draft/RepeatOrderDraft.html" title="New order">
+<span aria-hidden="true" class="material-symbols-outlined">add</span>
+</a>
+<a aria-label="Customers" class="hisab-dock-item" data-dock="customers" href="../05-customer-directory/CustomerDirectory.html">
+<span aria-hidden="true" class="material-symbols-outlined">group</span><span>Customers</span>
+</a>
+<a aria-label="Khata" class="hisab-dock-item" data-dock="khata" href="../06-khata-ledger/KhataLedger.html">
+<span aria-hidden="true" class="material-symbols-outlined">menu_book</span><span>Khata</span>
+</a>
+<div class="hisab-dock-more-wrap">
+<button aria-controls="hisab-more-menu" aria-expanded="false" aria-label="More pages" class="hisab-dock-item hisab-dock-more" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">more_horiz</span><span>More</span>
+</button>
+<div class="hisab-more-menu" hidden="" id="hisab-more-menu">
+<a href="../11-products/Products.html"><span aria-hidden="true" class="material-symbols-outlined">inventory_2</span>Products</a>
+<a href="../10-settings/Settings.html"><span aria-hidden="true" class="material-symbols-outlined">settings</span>Settings</a>
+<a href="../index.html"><span aria-hidden="true" class="material-symbols-outlined">logout</span>Sign out</a>
+</div>
+</div>
+</nav><script defer="True" src="../assets/hisab-ui.js"></script></body></html>
