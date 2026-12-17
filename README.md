@@ -41,7 +41,7 @@ The demo shop is fictional and can be restored at any time from **Settings → R
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Start with `tsx watch` on `server/index.ts`. |
-| `npm run build` | Compile Tailwind (`public/assets/tailwind.css`) and TypeScript to `dist/`. |
+| `npm run build` | Compile Tailwind (`public/assets/css/tailwind.css`) and TypeScript to `dist/`. |
 | `npm run build:css` | Rebuild only the local Tailwind stylesheet. |
 | `npm start` | Run the production build (`node dist/server/index.js`). |
 | `npm run typecheck` | `tsc --noEmit`. |
@@ -103,8 +103,10 @@ server/
   database/seedCli.ts db:seed / db:reset CLI
 public/
   *.html              16 pages (auth, onboarding, 14 business pages)
+  assets/css/         tailwind-input.css, built tailwind.css, hisab-ui.css
   assets/js/          api.js, i18n.js, ui.js + one ES module per page
-  assets/tailwind.css locally built from tailwind-input.css
+  assets/images/      cover.png (login art), cover.webp, alpana-motif.svg
+design/               Original Stitch prototype reference (01-dashboard … 11-products, assets, index/onboarding) — not served
 tests/
   all.test.ts         offline test suite (mock Geniffy client)
   geniffy.live.ts     opt-in live Geniffy contract test
@@ -154,4 +156,4 @@ The offline suite injects a mock Geniffy client via `setMemoryClientForTests()`.
 - Payment reminders are **drafts** saved in Hisab (markable as `sent_demo`); no WhatsApp/SMS gateway is integrated.
 - Payments are recorded in Hisab; no live payment gateway/UPI verification is integrated.
 - Session cookie auth only (no OTP/password reset); designed as a single-owner shop workspace.
-- `public/` is the live app. The original static Stitch prototype files at the repo root (`01-dashboard/` … `11-products/`, root `index.html`, `onboarding.html`, `assets/`) are kept only as design reference and are not served.
+- `public/` is the live app with assets grouped into `css/`, `js/` and `images/`. The original static Stitch prototype lives under `design/` (`01-dashboard/` … `11-products/`, `assets/`, `index.html`, `onboarding.html`) as design reference only; it is not served. The login left panel uses `public/assets/images/cover.png` with a WebP version (`cover.webp`) served first when supported.

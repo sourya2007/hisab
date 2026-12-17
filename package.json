@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "tsx watch server/index.ts",
     "build": "npm run build:css && tsc -p tsconfig.json",
-    "build:css": "tailwindcss -c tailwind.config.cjs -i ./public/assets/tailwind-input.css -o ./public/assets/tailwind.css --minify",
+    "build:css": "tailwindcss -c tailwind.config.cjs -i ./public/assets/css/tailwind-input.css -o ./public/assets/css/tailwind.css --minify",
     "start": "node dist/server/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "tsx tests/all.test.ts",

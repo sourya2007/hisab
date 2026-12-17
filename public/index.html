@@ -3,35 +3,38 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Welcome to Hisab — হিসাব</title>
+<title>Hisab | Welcome</title>
+<meta name="description" content="Sign in to Hisab, the neighbourhood shop khata for orders, customer balances and daily collections."/>
 <meta name="theme-color" content="#315B45"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/tailwind.css"/>
-<link rel="stylesheet" href="/assets/hisab-ui.css"/>
+<link rel="stylesheet" href="/assets/css/tailwind.css"/>
+<link rel="stylesheet" href="/assets/css/hisab-ui.css"/>
 </head>
 <body class="auth-body font-body">
 <div class="auth-layout">
   <section class="auth-art">
-    <div class="auth-brand">
-      <span class="auth-brand-mark">
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3c3 5 4.8 8.8 4.8 12 0 3-2 5.1-4.8 5.1s-4.8-2.1-4.8-5.1C11.2 11.8 13 8 16 3Z" stroke="#F5E8D4" stroke-width="1.7"/><path d="M16 20c-4.5-3.8-8-4.4-11-3.5 1.1 4.6 4.5 7 11 7m0-3.5c4.5-3.8 8-4.4 11-3.5-1.1 4.6-4.5 7-11 7" stroke="#D89A7D" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </span>
-      <span>Hisab <span class="font-normal text-[#e4d6c1]">হিসাব</span></span>
-    </div>
-    <div class="auth-art-copy">
-      <div class="eyebrow">A simpler way to run your shop</div>
-      <h1>Your shop's everyday hisaab, in good order.</h1>
-      <p>Orders, customer khata and daily collections — together in one calm, simple workspace. Repeat orders are recalled through Geniffy memory, never guessed.</p>
-    </div>
-    <div class="auth-art-foot">Made for neighbourhood businesses · কলকাতার পাড়া থেকে</div>
+    <picture class="auth-art-media">
+      <source srcset="/assets/images/cover.webp" type="image/webp"/>
+      <img src="/assets/images/cover.png" alt="Illustrated Kolkata street scene with a yellow taxi, Victoria Memorial and Alpana art" width="864" height="1152" fetchpriority="high" decoding="async"/>
+    </picture>
   </section>
   <section class="auth-form-side">
+    <div class="auth-lang" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang-btn="bn" aria-pressed="false">বাংলা</button>
+      <button type="button" data-lang-btn="hi" aria-pressed="false">हिन्दी</button>
+    </div>
     <div class="auth-card">
-      <div class="auth-muted font-semibold tracking-widest uppercase text-[11px]">Welcome to Hisab</div>
-      <h2 id="authTitle">Good to see you again.</h2>
+      <div class="auth-head">
+        <span class="auth-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path class="auth-mark-leaf" d="M16 3c3 5 4.8 8.8 4.8 12 0 3-2 5.1-4.8 5.1s-4.8-2.1-4.8-5.1C11.2 11.8 13 8 16 3Z" stroke-width="1.7"/><path class="auth-mark-petal" d="M16 20c-4.5-3.8-8-4.4-11-3.5 1.1 4.6 4.5 7 11 7m0-3.5c4.5-3.8 8-4.4 11-3.5-1.1 4.6-4.5 7-11 7" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="auth-wordmark">Hisab <span class="auth-wordmark-sub">হিসাব</span></span>
+      </div>
+      <h1 id="authTitle">Welcome to Hisab</h1>
       <p class="auth-muted" id="authSubtitle">Sign in to pick up where your shop left off.</p>
       <div class="auth-tabs" role="tablist" aria-label="Account access">
         <button type="button" role="tab" id="tabSignin" aria-selected="true" data-mode="signin">Sign in</button>

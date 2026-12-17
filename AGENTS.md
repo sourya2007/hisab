@@ -13,7 +13,7 @@ npm test             # offline suite (tests/all.test.ts via tsx)
 npm run test:geniffy # live Geniffy test (skips without GENIFFY_API_KEY)
 npm run db:seed      # ensure demo shop
 npm run db:reset     # reset demo shop + forget Geniffy demo space if configured
-npm run build:css    # rebuild public/assets/tailwind.css after HTML/JS class changes
+npm run build:css    # rebuild public/assets/css/tailwind.css after HTML/JS class changes
 ```
 
 PowerShell is the shell on Windows: use `;` instead of `&&`, no `head`/`tail`.
@@ -29,7 +29,7 @@ PowerShell is the shell on Windows: use `;` instead of `&&`, no `head`/`tail`.
 - **Writes use the outbox.** Queue memory events in `memory_outbox` inside the same SQLite transaction as the business mutation; flush after commit. Payments/orders must succeed locally even if Geniffy fails.
 - **Validation at boundaries:** zod schemas for request bodies, HTTP errors via `HttpError(status, message, code, details?)`.
 - **Frontend safety:** escape dynamic HTML with `esc()` from `public/assets/js/ui.js`; no inline event handlers/scripts (CSP `script-src 'self'`). Shared header/dock/helpers live in `ui.js`. API calls go through `api()` in `api.js` (same-origin cookie, credentials included).
-- **Styling:** design tokens and component classes live in `public/assets/tailwind-input.css` and `tailwind.config.cjs`. Run `npm run build:css` after changing classes/markup. Do not add a Tailwind CDN or inline `<script>` config.
+- **Styling:** design tokens and component classes live in `public/assets/css/tailwind-input.css` and `tailwind.config.cjs`. Run `npm run build:css` after changing classes/markup. Do not add a Tailwind CDN or inline `<script>` config. Static assets are grouped under `public/assets/{css,js,images}/`; reference them with `/assets/css/…`, `/assets/js/…`, `/assets/images/…`.
 
 ## Layout
 
@@ -40,7 +40,8 @@ PowerShell is the shell on Windows: use `;` instead of `&&`, no `head`/`tail`.
 - `server/routes/*.ts` — HTTP endpoints (thin; logic in services).
 - `server/services/` — business logic: auth, onboarding/products, customers, orders, ledger, payments, commitments/today/dashboard, reminders, messageParser, messageService (processing + Geniffy recall), memoryService, demoService.
 - `server/database/seedCli.ts` — `db:seed` / `db:reset`.
-- `public/` — live HTML pages (16) and `assets/js/*.js` page modules. Prototype source folders at repo root (`01-dashboard`…) are design reference only, not served.
+- `public/` — live HTML pages (16) plus grouped assets: `assets/css/` (Tailwind input/output and `hisab-ui.css`), `assets/js/` (shared modules + one per page), `assets/images/` (cover art and Alpana motif).
+- `design/` — original static Stitch prototype (`01-dashboard` … `11-products`, its `assets/`, `index.html`, `onboarding.html`). Design reference only; not served by the app. Relative links inside it stay self-contained.
 - `tests/all.test.ts` — single offline suite. It sets `NODE_ENV=test`, clears `GENIFFY_API_KEY`, uses in-memory SQLite and injects a mock Geniffy client via `setMemoryClientForTests()`. HTTP tests start `createApp()` on port 0 with a manual cookie jar.
 - `tests/geniffy.live.ts` — opt-in live SDK contract check; throwaway space; always forgets in `finally`.
 

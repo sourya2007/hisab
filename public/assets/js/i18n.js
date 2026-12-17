@@ -1,3 +1,5 @@
+import { PHRASES, PATTERNS } from './i18n-phrases.js';
+
 const dictionaries = {
   en: {
     nav_overview: 'Overview', nav_orders: 'Orders', nav_today: 'Today', nav_customers: 'Customers', nav_khata: 'Khata',
@@ -86,6 +88,7 @@ export function getLang() {
 }
 export function setLang(lang) {
   if (LANGS.includes(lang)) localStorage.setItem('hisab_lang', lang);
+  if (typeof document !== 'undefined') applyTranslations();
 }
 export function t(key, vars = {}) {
   const dict = dictionaries[getLang()] || dictionaries.en;
@@ -96,3 +99,170 @@ export function t(key, vars = {}) {
 export function languageName(lang) {
   return { en: 'English', bn: 'বাংলা', hi: 'हिन्दी' }[lang] || 'English';
 }
+
+/* Runtime DOM translator: keeps every page, server message and DOM update in the active language. */
+const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'CODE', 'PRE', 'SVG']);
+const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+const textSource = new WeakMap();
+const attrSource = new WeakMap();
+let titleSource = null;
+let observer = null;
+let ready = false;
+
+function langIndex(lang) {
+  return lang === 'bn' ? 0 : lang === 'hi' ? 1 : -1;
+}
+
+function lookup(core, lang) {
+  const idx = langIndex(lang);
+  if (idx < 0 || !core) return null;
+  const phrase = PHRASES[core];
+  if (phrase) return phrase[idx] ?? null;
+  for (const [re, bn, hi] of PATTERNS) {
+    const m = re.exec(core);
+    if (!m) continue;
+    const template = idx === 0 ? bn : hi;
+    return template.replace(/\$(\d)/g, (_, n) => m[Number(n)] ?? '');
+  }
+  return null;
+}
+
+function translateValue(raw, lang) {
+  if (typeof raw !== 'string' || langIndex(lang) < 0) return null;
+  const lead = (raw.match(/^\s*/) || [''])[0];
+  const trail = (raw.match(/\s*$/) || [''])[0];
+  const core = raw.trim().replace(/\s+/g, ' ');
+  if (!core) return null;
+  return lead + lookup(core, lang) + trail;
+}
+
+function skipped(node) {
+  let el = node.nodeType === 1 ? node : node.parentElement;
+  while (el && el !== document.documentElement) {
+    if (SKIP_TAGS.has(el.tagName)) return true;
+    if (el.classList?.contains('material-symbols-outlined')) return true;
+    if (el.dataset?.i18nSkip !== undefined || el.getAttribute?.('translate') === 'no') return true;
+    el = el.parentElement;
+  }
+  return false;
+}
+
+function translateTextNode(node) {
+  if (!node || node.nodeType !== 3 || skipped(node)) return;
+  const lang = getLang();
+  if (!textSource.has(node)) textSource.set(node, node.data);
+  const source = textSource.get(node);
+  const out = translateValue(source, lang);
+  const next = out == null ? source : out;
+  if (node.data !== next) node.data = next;
+}
+
+function translateAttr(el, name) {
+  if (!el?.getAttribute || !el.hasAttribute(name) || skipped(el)) return;
+  let map = attrSource.get(el);
+  if (!map) { map = new Map(); attrSource.set(el, map); }
+  if (!map.has(name)) map.set(name, el.getAttribute(name));
+  const source = map.get(name);
+  const out = translateValue(source, getLang());
+  const next = out == null ? source : out;
+  if (next != null && el.getAttribute(name) !== next) el.setAttribute(name, next);
+}
+
+function translateElement(el) {
+  if (el.nodeType === 3) { translateTextNode(el); return; }
+  if (el.nodeType !== 1) return;
+  if (skipped(el)) return;
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) translateTextNode(n);
+  if (el.matches?.(ATTRS.map((a) => `[${a}]`).join(','))) {
+    for (const a of ATTRS) translateAttr(el, a);
+  }
+  el.querySelectorAll?.(ATTRS.map((a) => `[${a}]`).join(',')).forEach((child) => {
+    for (const a of ATTRS) translateAttr(child, a);
+  });
+}
+
+function translateTitle() {
+  if (titleSource == null) titleSource = document.title;
+  const out = translateValue(titleSource, getLang());
+  const next = out == null ? titleSource : out;
+  if (document.title !== next) document.title = next;
+}
+
+function startObserving() {
+  observer?.observe(document.documentElement, {
+    childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS,
+  });
+}
+
+export function applyTranslations() {
+  if (typeof document === 'undefined' || !document.body) return;
+  const lang = getLang();
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.lang = lang;
+  if (observer) observer.disconnect();
+  translateTitle();
+  translateElement(document.body);
+  ready = true;
+  startObserving();
+}
+
+function handleMutations(records) {
+  if (!ready) return;
+  observer?.disconnect();
+  try {
+    const lang = getLang();
+    for (const rec of records) {
+      if (rec.type === 'childList') {
+        rec.addedNodes.forEach((node) => translateElement(node));
+      } else if (rec.type === 'characterData') {
+        const node = rec.target;
+        if (node.nodeType === 3 && !skipped(node)) {
+          // Fresh app text is treated as the English source, even if an older translation was stored.
+          textSource.set(node, node.data);
+          translateTextNode(node);
+        }
+      } else if (rec.type === 'attributes') {
+        const el = rec.target;
+        if (el.nodeType === 1 && !skipped(el)) {
+          let map = attrSource.get(el);
+          if (!map) { map = new Map(); attrSource.set(el, map); }
+          map.set(rec.attributeName, el.getAttribute(rec.attributeName) ?? '');
+          translateAttr(el, rec.attributeName);
+        }
+      }
+    }
+    if (titleSource != null && langIndex(lang) >= 0) {
+      const out = translateValue(titleSource, lang);
+      if (out != null && document.title !== out) document.title = out;
+    }
+  } finally {
+    startObserving();
+  }
+}
+
+function bindDialogs() {
+  if (typeof window === 'undefined' || window.__hisabDialogsBound) return;
+  window.__hisabDialogsBound = true;
+  const tr = (message) => {
+    const out = translateValue(String(message), getLang());
+    return out == null ? message : out.trim();
+  };
+  for (const name of ['confirm', 'alert', 'prompt']) {
+    const native = window[name];
+    if (typeof native !== 'function') continue;
+    window[name] = function translatedDialog(message, ...rest) {
+      return native.call(window, tr(message), ...rest);
+    };
+  }
+}
+
+export function initI18n() {
+  if (typeof document === 'undefined' || !document.body) return;
+  bindDialogs();
+  if (!observer) observer = new MutationObserver(handleMutations);
+  applyTranslations();
+}
+
+initI18n();

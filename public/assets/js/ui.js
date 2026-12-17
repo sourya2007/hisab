@@ -5,7 +5,7 @@ if (typeof document !== 'undefined' && !document.querySelector('link[rel~="icon"
   const icon = document.createElement('link');
   icon.rel = 'icon';
   icon.type = 'image/svg+xml';
-  icon.href = '/assets/alpana-motif.svg';
+  icon.href = '/assets/images/alpana-motif.svg';
   document.head.appendChild(icon);
 }
 
