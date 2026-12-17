@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+body { margin: 0; font-family: Inter, "Noto Sans Bengali", "Noto Sans Devanagari", sans-serif; }
+html[data-text-size="large"] body { font-size: 18px; }
+html[data-text-size="large"] .text-label-md, html[data-text-size="large"] .text-label-lg { font-size: 16px; }
+body main.hisab-main { padding-bottom: 128px !important; }
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+
+@layer components {
+  .card { @apply bg-surface-container-lowest border border-outline-variant rounded-lg; }
+  .card-pad { @apply p-4 lg:p-5; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 min-h-12 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 disabled:opacity-60 disabled:cursor-not-allowed; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 min-h-12 px-4 py-2.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low disabled:opacity-60 disabled:cursor-not-allowed; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-1.5 min-h-10 px-3 py-2 rounded text-primary font-label text-label-md hover:bg-surface-container-low disabled:opacity-60 disabled:cursor-not-allowed; }
+  .btn-danger { @apply inline-flex items-center justify-center gap-2 min-h-12 px-4 py-2.5 rounded bg-error-container text-on-error-container border border-error font-label text-label-lg hover:opacity-95 disabled:opacity-60 disabled:cursor-not-allowed; }
+  .input { @apply w-full min-h-12 px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary; }
+  .label { @apply block font-label text-label-md text-on-surface mb-1.5; }
+  .field { @apply flex flex-col; }
+  .badge { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-label text-label-md; }
+  .page-title { @apply font-headline text-display-lg text-on-surface; }
+  .page-sub { @apply font-body text-body-lg text-on-surface-variant; }
+  .amount { @apply tabular-nums; }
+  .link-primary { @apply text-primary font-label text-label-lg hover:underline; }
+}

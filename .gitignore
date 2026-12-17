@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.playwright-mcp/
+.env
+.env.local
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.sqlite
+*.log
+npm-debug.log*
+.DS_Store

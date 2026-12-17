@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Set up your shop — Hisab</title>
+<meta name="theme-color" content="#315B45"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/tailwind.css"/>
+<link rel="stylesheet" href="/assets/hisab-ui.css"/>
+</head>
+<body class="font-body">
+<div class="setup-layout">
+  <aside class="setup-rail">
+    <div>
+      <div class="flex items-center gap-3 text-[21px] font-semibold tracking-tight">
+        <span class="auth-brand-mark">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3c3 5 4.8 8.8 4.8 12 0 3-2 5.1-4.8 5.1s-4.8-2.1-4.8-5.1C11.2 11.8 13 8 16 3Z" stroke="#F5E8D4" stroke-width="1.7"/><path d="M16 20c-4.5-3.8-8-4.4-11-3.5 1.1 4.6 4.5 7 11 7m0-3.5c4.5-3.8 8-4.4 11-3.5-1.1 4.6-4.5 7-11 7" stroke="#D89A7D" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span>Hisab <span class="font-normal text-[#e4d6c1]">হিসাব</span></span>
+      </div>
+      <p class="mt-10 mb-0 text-[11px] font-semibold uppercase tracking-widest text-[#d4e1d2]">Let's get your shop ready</p>
+      <div class="setup-steps">
+        <div class="setup-step is-current" data-step-indicator="1"><span class="num">1</span><span>Language</span></div>
+        <div class="setup-step" data-step-indicator="2"><span class="num">2</span><span>Shop details</span></div>
+        <div class="setup-step" data-step-indicator="3"><span class="num">3</span><span>Preferences</span></div>
+        <div class="setup-step" data-step-indicator="4"><span class="num">4</span><span>Ready</span></div>
+      </div>
+    </div>
+    <p class="text-xs leading-relaxed text-white/65 m-0">A few small details now will make everyday hisaab easier later.</p>
+  </aside>
+  <main class="setup-content">
+    <div class="setup-panel">
+      <section data-step="1">
+        <div class="mb-3 text-xs font-bold uppercase tracking-widest text-terracotta">Step 01 · Your language</div>
+        <h1>Let's speak your language.</h1>
+        <p class="lead">Choose the language you would like to use in Hisab. You can change this anytime.</p>
+        <div class="setup-language-grid">
+          <button class="setup-language" type="button" aria-pressed="true" data-language="en"><strong>English</strong><span>Simple and familiar</span></button>
+          <button class="setup-language" type="button" aria-pressed="false" data-language="bn"><strong>বাংলা</strong><span>আপনার নিজের ভাষায়</span></button>
+          <button class="setup-language" type="button" aria-pressed="false" data-language="hi"><strong>हिन्दी</strong><span>आसान और परिचित</span></button>
+        </div>
+        <div class="setup-actions">
+          <span class="auth-muted">You can change this later.</span>
+          <button class="setup-primary" type="button" data-next="2">Continue →</button>
+        </div>
+      </section>
+
+      <section data-step="2" hidden>
+        <div class="mb-3 text-xs font-bold uppercase tracking-widest text-terracotta">Step 02 · Your shop</div>
+        <h1>Tell us about your shop.</h1>
+        <p class="lead">This helps us organise orders and customer records around the way you work.</p>
+        <label class="setup-label" for="shopName">Shop name</label>
+        <input class="setup-input" id="shopName" placeholder="e.g. Maa Annapurna Stores" autocomplete="organization" required/>
+        <label class="setup-label" for="ownerName">Your name</label>
+        <input class="setup-input" id="ownerName" placeholder="Shop owner name" autocomplete="name" required/>
+        <label class="setup-label" for="businessType">What kind of business do you run?</label>
+        <select class="setup-input" id="businessType">
+          <option value="grocery">Kirana / grocery store</option>
+          <option value="wholesale">Wholesale shop</option>
+          <option value="home_kitchen">Home kitchen</option>
+          <option value="other">Other retail shop</option>
+        </select>
+        <label class="setup-label" for="city">City / town</label>
+        <input class="setup-input" id="city" placeholder="Your city" autocomplete="address-level2" required/>
+        <label class="setup-label" for="address">Shop address <span class="font-normal text-on-surface-variant">(optional)</span></label>
+        <input class="setup-input" id="address" placeholder="Street, area" autocomplete="street-address"/>
+        <p id="step2Error" class="hidden mt-3 p-3 rounded bg-error-container text-on-error-container text-label-md" role="alert"></p>
+        <div class="setup-actions">
+          <button class="setup-secondary" type="button" data-next="1">Back</button>
+          <button class="setup-primary" type="button" id="step2Continue">Continue →</button>
+        </div>
+      </section>
+
+      <section data-step="3" hidden>
+        <div class="mb-3 text-xs font-bold uppercase tracking-widest text-terracotta">Step 03 · Preferences</div>
+        <h1>Make Hisab feel like yours.</h1>
+        <p class="lead">Choose how you prefer to communicate with customers and how the app should feel.</p>
+        <div class="setup-label">Default language for customer reminders</div>
+        <div class="setup-options" id="reminderLanguages">
+          <button class="setup-option" type="button" aria-pressed="true" data-reminder-lang="bn">বাংলা <span class="auth-muted">Bengali</span></button>
+          <button class="setup-option" type="button" aria-pressed="false" data-reminder-lang="en">English</button>
+          <button class="setup-option" type="button" aria-pressed="false" data-reminder-lang="hi">हिन्दी <span class="auth-muted">Hindi</span></button>
+        </div>
+        <div class="setup-label mt-6">Text size</div>
+        <div class="setup-options" id="textSizes">
+          <button class="setup-option" type="button" aria-pressed="true" data-text-size="normal">Comfortable <span class="auth-muted">Recommended</span></button>
+          <button class="setup-option" type="button" aria-pressed="false" data-text-size="large">Larger text</button>
+        </div>
+        <div class="setup-label mt-6">Customer memory</div>
+        <label class="flex items-start gap-3 p-4 bg-white border border-outline-variant rounded-md cursor-pointer">
+          <input id="memoryEnabled" type="checkbox" checked class="mt-1 w-5 h-5 accent-[#315B45]"/>
+          <span>
+            <span class="block font-title text-title-md text-on-surface">Use Geniffy memory for repeat orders</span>
+            <span class="block text-label-md text-on-surface-variant mt-1">Previous orders are recalled only from Geniffy, with one memory space per shop. You can toggle this in Settings → Memory.</span>
+          </span>
+        </label>
+        <div class="setup-actions">
+          <button class="setup-secondary" type="button" data-next="2">Back</button>
+          <button class="setup-primary" type="button" data-next="4">Review setup →</button>
+        </div>
+      </section>
+
+      <section data-step="4" hidden>
+        <div class="w-14 h-14 rounded-lg bg-[#edf3ed] text-primary grid place-items-center mb-5">
+          <span class="material-symbols-outlined text-[30px]" aria-hidden="true">check_circle</span>
+        </div>
+        <div class="mb-3 text-xs font-bold uppercase tracking-widest text-terracotta">All set</div>
+        <h1>Your Hisab is ready.</h1>
+        <p class="lead">Your shop workspace is set up with a starter catalogue. You can change these details later in Settings.</p>
+        <div class="bg-white border border-outline-variant rounded-lg p-5 grid gap-3">
+          <div class="flex justify-between gap-3"><span class="auth-muted">Shop</span><strong id="reviewShop" class="text-right"></strong></div>
+          <div class="flex justify-between gap-3"><span class="auth-muted">Owner</span><strong id="reviewOwner" class="text-right"></strong></div>
+          <div class="flex justify-between gap-3"><span class="auth-muted">Location</span><strong id="reviewCity" class="text-right"></strong></div>
+          <div class="flex justify-between gap-3"><span class="auth-muted">Language</span><strong id="reviewLanguage" class="text-right"></strong></div>
+          <div class="flex justify-between gap-3"><span class="auth-muted">Reminder language</span><strong id="reviewReminder" class="text-right"></strong></div>
+        </div>
+        <p id="step4Error" class="hidden mt-3 p-3 rounded bg-error-container text-on-error-container text-label-md" role="alert"></p>
+        <div class="setup-actions">
+          <button class="setup-secondary" type="button" data-next="3">Back</button>
+          <button class="setup-primary" type="button" id="finishSetup">Go to my dashboard →</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script type="module" src="/assets/js/onboarding.js"></script>
+</body>
+</html>

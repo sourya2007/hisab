@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Welcome to Hisab — হিসাব</title>
+<meta name="theme-color" content="#315B45"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/tailwind.css"/>
+<link rel="stylesheet" href="/assets/hisab-ui.css"/>
+</head>
+<body class="auth-body font-body">
+<div class="auth-layout">
+  <section class="auth-art">
+    <div class="auth-brand">
+      <span class="auth-brand-mark">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3c3 5 4.8 8.8 4.8 12 0 3-2 5.1-4.8 5.1s-4.8-2.1-4.8-5.1C11.2 11.8 13 8 16 3Z" stroke="#F5E8D4" stroke-width="1.7"/><path d="M16 20c-4.5-3.8-8-4.4-11-3.5 1.1 4.6 4.5 7 11 7m0-3.5c4.5-3.8 8-4.4 11-3.5-1.1 4.6-4.5 7-11 7" stroke="#D89A7D" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      <span>Hisab <span class="font-normal text-[#e4d6c1]">হিসাব</span></span>
+    </div>
+    <div class="auth-art-copy">
+      <div class="eyebrow">A simpler way to run your shop</div>
+      <h1>Your shop's everyday hisaab, in good order.</h1>
+      <p>Orders, customer khata and daily collections — together in one calm, simple workspace. Repeat orders are recalled through Geniffy memory, never guessed.</p>
+    </div>
+    <div class="auth-art-foot">Made for neighbourhood businesses · কলকাতার পাড়া থেকে</div>
+  </section>
+  <section class="auth-form-side">
+    <div class="auth-card">
+      <div class="auth-muted font-semibold tracking-widest uppercase text-[11px]">Welcome to Hisab</div>
+      <h2 id="authTitle">Good to see you again.</h2>
+      <p class="auth-muted" id="authSubtitle">Sign in to pick up where your shop left off.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Account access">
+        <button type="button" role="tab" id="tabSignin" aria-selected="true" data-mode="signin">Sign in</button>
+        <button type="button" role="tab" id="tabSignup" aria-selected="false" data-mode="signup">Create account</button>
+      </div>
+      <form id="signinForm" novalidate>
+        <div class="auth-field">
+          <label for="signinPhone">Mobile number</label>
+          <input id="signinPhone" name="phone" type="tel" inputmode="numeric" autocomplete="username" maxlength="15" placeholder="10-digit mobile number" required/>
+        </div>
+        <div class="auth-field">
+          <label for="signinPassword">Password</label>
+          <input id="signinPassword" name="password" type="password" autocomplete="current-password" placeholder="Your password" required/>
+        </div>
+        <button class="auth-primary" type="submit" id="signinButton">Sign in</button>
+      </form>
+      <form id="signupForm" hidden novalidate>
+        <div class="auth-field">
+          <label for="signupName">Your name</label>
+          <input id="signupName" name="name" type="text" autocomplete="name" placeholder="e.g. Rohan Das" required/>
+        </div>
+        <div class="auth-field">
+          <label for="signupPhone">Mobile number</label>
+          <input id="signupPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="15" placeholder="10-digit mobile number" required/>
+        </div>
+        <div class="auth-field">
+          <label for="signupPassword">Create a password</label>
+          <input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required/>
+        </div>
+        <button class="auth-primary" type="submit" id="signupButton">Create account</button>
+        <p class="auth-note">Your shop details and language preferences come next.</p>
+      </form>
+      <div class="auth-divider">OR</div>
+      <button class="auth-secondary" type="button" id="demoButton">
+        <span class="inline-flex items-center justify-center gap-2"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">storefront</span>Explore the demo shop</span>
+      </button>
+      <p class="auth-note">Demo profile: Maa Annapurna Stores, Kolkata (owner Rohan). Fictional data, repeatable reset.</p>
+      <div id="authMessage" class="hidden mt-3 p-3 rounded font-label text-label-md" role="alert"></div>
+    </div>
+  </section>
+</div>
+<script type="module" src="/assets/js/auth.js"></script>
+</body>
+</html>

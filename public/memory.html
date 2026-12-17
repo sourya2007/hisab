@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Geniffy Memory — Hisab (হিসাব)</title>
+<meta name="theme-color" content="#315B45"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/tailwind.css"/>
+<link rel="stylesheet" href="/assets/hisab-ui.css"/>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<div class="min-h-screen flex flex-col">
+  <div id="app-header"></div>
+  <main id="pageContent" class="flex-1 p-4 lg:p-6 max-w-[1100px] w-full mx-auto flex flex-col gap-6 hisab-main" aria-busy="true">
+    <div class="p-8 text-center text-on-surface-variant font-body">Loading…</div>
+  </main>
+</div>
+<div id="app-dock"></div>
+<script type="module" src="/assets/js/memory.js"></script>
+</body>
+</html>

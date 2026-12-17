@@ -1,0 +1,43 @@
+{
+  "name": "hisab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hisab (হিসাব) — Digital Khata for Neighbourhood Retail (Studio1 Buildathon 2026, PS-02)",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch server/index.ts",
+    "build": "npm run build:css && tsc -p tsconfig.json",
+    "build:css": "tailwindcss -c tailwind.config.cjs -i ./public/assets/tailwind-input.css -o ./public/assets/tailwind.css --minify",
+    "start": "node dist/server/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx tests/all.test.ts",
+    "db:seed": "tsx server/database/seedCli.ts",
+    "db:reset": "tsx server/database/seedCli.ts --reset",
+    "test:geniffy": "tsx tests/geniffy.live.ts"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^12.4.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.2.1",
+    "geniffy": "^0.8.0",
+    "helmet": "^8.1.0",
+    "jose": "^6.1.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/cookie-parser": "^1.4.9",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.9.1",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "esbuild@0.28.2": true
+  }
+}
